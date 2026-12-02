@@ -48,11 +48,11 @@ What the method cannot see is in **Walls**, at the end.
   tilbakebetaling av innbetalt aksjekapital, herunder overkurs". Capital
   increases without new subscription do not count (§ 10-11 (7)).
 - **Scale:** any AS. Worth most to an owner who capitalised generously.
-- **Line:** the 2026 budget put "skattemessig innbetalt kapital" out to
-  consultation because of "uønskede tilpasninger for å unngå utbytteskatt"
-  (regjeringen.no, 15 Oct 2025, press release). So the government considers
-  some current uses unwanted. The consultation paper itself is not yet read.
-- **Model:** not modelled. Candidate rule.
+- **Line:** repaying what *you* put in is plain. Repaying more than your own
+  cost of the shares is where it turns into R7 below. The tax basis falls by
+  every krone repaid, so ordinarily this is deferral, not saving
+  (høringsnotat 15.10.2025, sak 25/5850, 2.2.2).
+- **Model:** not modelled. Candidate rule, capped at the owner's own basis.
 
 ### L2. Pension through the company
 - **What:** the company pays a defined-contribution pension for the owner;
@@ -129,6 +129,40 @@ What the method cannot see is in **Walls**, at the end.
   Environment Act; not yet checked). A tax rule alone does not make an
   arrangement lawful. The catalogue has to say so.
 
+### L12. Handing the family company to the next generation through their holding companies
+- **What:** an owner gives shares to a holding company owned by a child.
+  A gift is not a sale (§ 9-2 (3) a), the child's holding takes over the
+  giver's tax positions (§ 9-7 (3), § 10-33), and later dividends and gains
+  in the holding fall under the participation exemption. Where the giver's
+  shares carry a *negative* tax basis (a legacy of the pre-2006 RISK rules,
+  or of repayments under L1/R7), that latent gain then need never be taxed.
+- **The line, from five published rulings (text, skatteetaten.no):**
+
+  | Ruling | Given | Giver let go? | Real value vs tax effect | § 13-2 |
+  |---|---|---|---|---|
+  | BFU 8/18 | shares to several children's holdings | stayed largest owner | values at least five times the negative basis | not caught |
+  | BFU 20/2021 | 30 M of listed shares to children's holdings | kept part of the holding | "en reell formuesreduksjon for giver og en reell berikelse av mottakerne"; tax avoided "betydelig mindre enn de verdier som gis bort" | not caught |
+  | BFU 12/2022 | operating company to an heir's holding | yes; giver's age; heir runs related business | assets about 6.5 M, latent tax about 7.7 M | not caught |
+  | BFU 9/2023 | all shares, generational handover | full ownership and control given up | value 38 M, latent tax 13 M | not caught |
+  | **BFU 8/2023** | **90 % non-voting B-shares to one heir's holding** | **no: kept all voting A-shares and the dividend decision; gift letter bars sale outside the family** | **negative basis 11.5 M above the gift's value of 9 M** | **caught** |
+
+- **The test, as the rulings apply it:** the purpose test is objective, so
+  what counts is what the transaction *does*. A real handover of ownership
+  and control, with real value large next to the tax effect, stands.
+  Giving away mostly a tax position while keeping control falls: in 8/2023
+  "Det skjer ingen overføring av kontrollen over selskapet".
+- **Scale:** ordinary family businesses. BFU 12/2022 concerned a company
+  with about 6.5 million kroner in assets.
+- **A guard against a trick (text, BFU 20/2021):** each transfer is judged
+  on its own, otherwise taxpayers could "henge aksjer med negativ
+  inngangsverdi og lav eller ingen reell verdi, på gaveoverføringer av andre
+  aksjer".
+- **Caveat:** each ruling binds only on its own facts, and the directorate
+  says earlier rulings do not settle later ones ("Det må alltid foretas en
+  konkret vurdering").
+- **Model:** not modelled. A good candidate for a checklist rather than a
+  calculation: the factors above are the checklist.
+
 ### L11. Gifts to qualifying voluntary organisations
 - **Source (text):** § 6-50 (5): at least 500, at most 25 000 kr a year.
 - **Scale:** small value.
@@ -188,6 +222,41 @@ What the method cannot see is in **Walls**, at the end.
   taxed (regjeringen.no press release, 15 Oct 2025).
 - **Scale:** property companies. Not a small-company move.
 
+### R7. Buying a paid-in capital position (open, contested, about 10 billion kroner)
+- **Source (text):** Finansdepartementet, høringsnotat "Endringer i reglene
+  om skattemessig innbetalt kapital", 15.10.2025, sak 25/5850, 2.2.2–2.2.3.
+- **Why it exists:** the paid-in capital position follows each share when
+  it is sold, whatever the buyer paid (the "aksje-for-aksje-prinsippet").
+- **The move, in the ministry's words:**
+  1. "Aksjonærer som kjøper aksjer med høy innbetalt kapital til en pris som
+     er lavere enn aksjenes innbetalte kapital, vil få høyere skattemessig
+     innbetalt kapital enn inngangsverdi".
+  2. Transactions "for eksempel en fusjon og en etterfølgende aksjespleis"
+     then "overføre" the high paid-in capital to the buyer's other shares.
+  3. Large retained earnings are paid out tax-free as repayment; the basis
+     goes negative.
+  4. The shares are never sold, or are given "til et aksjeselskap som er
+     eiet av aksjonærens arvinger". A gift is not a sale; under the
+     participation exemption the receiving company's later sale is not
+     taxed either.
+- **Effect:** where the anti-avoidance rule does not bite, this is "ikke en
+  tidfestingsfordel, men en endelig unngåelse av skatten".
+- **The line, visible in published rulings that split:** BFU 8/2023
+  (§ 13-2 applies); BFU 20/2021, 12/2022 and 9/2023 (it does not). Read and
+  tabulated under L12: what separates them is whether real ownership and
+  control is handed over, and how large the real value is next to the tax
+  effect.
+- **Size:** "omfanget av skattemessige tilpasninger har vært økende";
+  "omtvistet beløp i de pågående omgåelsessakene totalt er om lag 10 mrd.
+  kroner".
+- **Status:** two alternative fixes consulted on; still "til vurdering"
+  with no change from 2027 (**secondary**: Prop. 1 LS (2026–2027) as quoted
+  by search; NOU 2026: 9 recommends following up).
+- **Scale:** a wealthy owner's move. It needs a seller with suitable shares,
+  merger engineering and readiness to litigate.
+- **The engine refuses it.** Listed because it shows what the field looks
+  like at the top, in numbers.
+
 ### R6. The general anti-avoidance rule
 - **Source (text):** § 13-2 (2): a transaction whose main purpose was a tax
   advantage and which, "etter en totalvurdering", cannot be the basis of
@@ -236,6 +305,15 @@ settles it is practice: audits, settlements, complaints, rulings.
   are never appealed. Skatteetaten reports them only in aggregate
   ("betydelige beløp i uoppgitte inntekter").
 
+### W3b. The line exists, but is scattered across rulings
+L12 shows the pattern: the same kind of gift was caught once and let
+through four times. Each ruling is public and readable. What was scarce was
+the side-by-side reading: five rulings, the facts that differed, one table.
+That took an afternoon here. **This wall turned out to be thin.** It is
+mostly the cost of reading many long documents and comparing them, which is
+exactly the cost an open corpus removes. The limit is that each ruling binds
+only on its own facts.
+
 ### W4. Enforcement intensity
 A lawful arrangement and an evasive one can look identical on paper; what
 differs is whether it is reported. How often each kind is checked is
@@ -249,8 +327,7 @@ audits land comes from experience, not from any document.
 
 - Match the remaining fingerprints (2004-10-06 demergers, 2008-10-07
   § 2-38, 2017-10-12 § 10-32, 2021-10-12 options, 2011-05-13, 2016-09-09).
-- Read the 2025 consultation on paid-in capital (L1): an open hole the
-  government is describing now.
+- Read NOU 2026: 9, the 2026 tax commission.
 - Read NOU 2014: 13 § 11.2 and NOU 2022: 20 for their catalogues of
   adaptations: the government's own map.
 - Turn L8 (company car) and L2 (pension) into rules.
