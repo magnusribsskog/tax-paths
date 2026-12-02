@@ -153,7 +153,7 @@ def asset_effects(company, r, picked):
         a = by_id[aid]
         if opt == "no":
             continue                        # not bought: no cash, no deduction, no basis
-        if opt == "acquire_2027":
+        if opt.startswith("acquire_") and opt != f"acquire_{company['income_year']}":
             carried += a["cost"]            # bought next year: the whole basis is still ahead
             continue
         cash += a["cost"]
@@ -208,6 +208,8 @@ def evaluate(company, r, picked, wage, dividend):
         "retained_this_year": round(retained), "latent_dividend_tax": round(latent_tax),
         "deductions_carried_forward": round(carried + loss_carried),
         "company_cash_end": round(company_cash),
+        # The owner and the company alone, leaving out the family's pay (which is theirs).
+        "owner_and_company": round(owner_cash + retained - latent_tax + future_relief),
         "pension_earning_salary": round(min(wage, 7.1 * r["basic_amount_G_average"])),
         "score": round(all_in),
         # Only the model's screens: last year's distributable equity and a cash buffer.
@@ -253,32 +255,62 @@ def candidate_wages(r, step, wage_max):
 def candidate_dividends(r, e, step):
     """The grid, plus the point where this year's shielding deduction is fully used."""
     shield = e["share_basis"] * r["shielding_rate"]
-    return sorted(set(range(0, int(e["distributable_equity"]) + 1, step)) | {round(shield)})
+    top = int(e["distributable_equity"])
+    return sorted(set(range(0, top + 1, step)) | {0, top} | {round(shield)} - {x for x in [round(shield)] if x > top})
 
 
 class OutOfModel(ValueError):
     """An input the sketch does not model. Refused rather than silently ignored."""
 
 
-def check_inputs(company):
+KNOWN_OPTIONS = {"saldo", "short_life_expense", "expense"}
+REQUIRED_ECONOMY = ("profit_before_owner_costs", "opening_cash", "cash_buffer", "distributable_equity",
+                    "share_basis", "owner_other_income", "owner_cash_need", "opening_unused_shielding")
+
+
+def check_inputs(company, corpus):
+    """The input contract. Anything outside it is refused, never silently ignored."""
+    year = corpus["income_year"]
+    if company.get("income_year") != year:
+        raise OutOfModel(f"the company file is for {company.get('income_year')}; the corpus covers {year} only.")
     e = company["economy"]
-    if e.get("owner_other_income", 0):
-        raise OutOfModel("owner_other_income is not modelled: the owner's tax assumes salary and "
-                         "dividend from this company are the only income.")
-    if e.get("opening_unused_shielding", 0):
-        raise OutOfModel("opening_unused_shielding is not modelled: the sketch assumes none.")
+    missing = [k for k in REQUIRED_ECONOMY if k not in e]
+    if missing:
+        raise OutOfModel("missing economy fields (state them, even as 0): " + ", ".join(missing))
+    if e["owner_other_income"]:
+        raise OutOfModel("owner_other_income must be 0: the owner's tax assumes salary and dividend from "
+                         "this company are the only income.")
+    if e["opening_unused_shielding"]:
+        raise OutOfModel("opening_unused_shielding must be 0: the sketch does not carry shielding forward.")
+    known = KNOWN_OPTIONS | {f"acquire_{year}", f"acquire_{year + 1}"}
+    for a in company["assets"]:
+        bad = set(a["options"]) - known
+        if bad:
+            raise OutOfModel(f"asset {a['id']}: unknown option(s) {sorted(bad)}; known: {sorted(known)}")
+        if a["group"] not in corpus["values"]["depreciation_rates"]["value"]:
+            raise OutOfModel(f"asset {a['id']}: unknown depreciation group {a['group']!r}")
+    for h in company["family_hires"]:
+        if h.get("age", 0) < 18:
+            raise OutOfModel(f"hire {h['id']}: only adults are modelled (rules for young workers and their "
+                             "employer contribution are not in the corpus).")
+        if h.get("other_earnings", None) != 0:
+            raise OutOfModel(f"hire {h['id']}: other_earnings must be stated as 0; each hire is taxed as "
+                             "having no other income.")
+        if h.get("hours", 0) * h.get("hourly_rate", 0) != h["salary"]:
+            raise OutOfModel(f"hire {h['id']}: salary must equal hours × hourly_rate, so the work is stated.")
 
 
 def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
-    """Best path for every lawful combination of discrete choices.
+    """Best sampled path for every combination of discrete choices, per evidence branch.
 
-    Within a combination, salary and dividend are searched on a grid. Paths that leave
-    the owner short of cash are dropped. Paying a dividend now or leaving the profit in
-    the company is worth the same at unchanged rates, so the engine does not pick one:
-    it reports the range of dividends within `tolerance` kr of the best value.
-    Returns the rules, one best path per combination (best first), and the refusals.
+    Salary and dividend are sampled (a 10 000 kr grid, the ends, and every kink the corpus
+    defines); a point missing from the sample proves nothing about feasibility. Evidence
+    is applied before score: within each combination the engine keeps the best salaried
+    path *and* the best zero-salary path, because when the owner's work is not established
+    the zero-salary path is the better-evidenced one, and pruning by score first would
+    discard it. Returns the rules, the paths (best first) and the refusals.
     """
-    check_inputs(company)
+    check_inputs(company, corpus)
     r = Rules(corpus)
     paths, refused = [], {}
     e = company["economy"]
@@ -286,31 +318,35 @@ def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
     wages = candidate_wages(r, step, wage_max)
     if owner_status == REJECTED:
         refused["salary>0"] = {"choice": "salary>0", "reasons": owner_why}
-        wages, owner_status, owner_why = [0], SUPPORTED, []
+        wages = [0]
+    dividends = candidate_dividends(r, e, step)
     for picked, status in combine(company, r):
         if status == REJECTED:
             for c in picked:
                 if c.status == REJECTED:
                     refused.setdefault(c.key, {"choice": c.key, "reasons": c.reasons})
             continue
-        points = []
+        branches = {"salary": [], "no salary": []}
         for wage in wages:
-            for div in candidate_dividends(r, e, step):
+            for div in dividends:
                 m = evaluate(company, r, picked, wage, div)
                 if m["passes_modeled_constraints"] and m["meets_owner_need"]:
-                    points.append(m)
-        if not points:
-            continue
-        top = max(points, key=lambda m: (m["score"], -m["dividend"]))
-        near = [m["dividend"] for m in points
-                if m["salary"] == top["salary"] and m["score"] >= top["score"] - tolerance]
-        if top["salary"] > 0:
-            status = min(status, owner_status, key=RANK.get)
-        top.update(choices=[c.key for c in picked], status=status, certainty=RANK[status],
-                   reasons=[x for c in picked for x in c.reasons] + (owner_why if top["salary"] > 0 else []),
-                   rules=sorted({"salary", "dividend", "retention"} | {x for c in picked for x in c.rules}),
-                   dividend_range=[min(near), max(near)])
-        paths.append(top)
+                    branches["salary" if wage > 0 else "no salary"].append(m)
+        for branch, points in branches.items():
+            if not points:
+                continue
+            top = max(points, key=lambda m: (m["score"], -m["dividend"]))
+            near = [m["dividend"] for m in points
+                    if m["salary"] == top["salary"] and m["score"] >= top["score"] - tolerance]
+            st, why = status, [x for c in picked for x in c.reasons]
+            if branch == "salary":
+                st, why = min(status, owner_status, key=RANK.get), why + owner_why
+            top.update(choices=[c.key for c in picked], branch=branch, status=st, certainty=RANK[st],
+                       reasons=why,
+                       rules=sorted({"dividend", "retention"} | ({"salary"} if branch == "salary" else set())
+                                    | {x for c in picked for x in c.rules}),
+                       dividend_range=[min(near), max(near)])
+            paths.append(top)
     paths.sort(key=lambda m: (-m["score"], -m["certainty"]))
     return r, paths, list(refused.values())
 
@@ -336,7 +372,8 @@ def record(company, corpus, r, m):
         "anti_avoidance_to_check": {k: corpus["rules"][k]["anti_avoidance"] for k in m["rules"]
                                     if "anti_avoidance" in corpus["rules"][k]},
         "assumed_values": r.assumptions(values_used),
-        "consequences": {k: m[k] for k in ("owner_cash", "family_net", "corporate_tax", "owner_tax",
+        "branch": m["branch"],
+        "consequences": {k: m[k] for k in ("owner_cash", "owner_and_company", "family_net", "corporate_tax", "owner_tax",
                                            "employer_contribution", "tax_paid_this_year", "retained_this_year",
                                            "latent_dividend_tax", "deductions_carried_forward",
                                            "company_cash_end", "pension_earning_salary", "score")},
@@ -350,8 +387,13 @@ def record(company, corpus, r, m):
                           "year-end cash assumes the profit turns into cash, with no other flows",
                           "no unused shielding from earlier years; this year's unused shielding, which carries "
                           "forward, is not priced",
-                          "a family hire is paid in 2026 for documented work at market pay, and has no other "
-                          "earnings that year",
+                          "a family hire is an adult paid in the income year for documented hours at market "
+                          "pay, with no other earnings; holiday pay (feriepenger) is not modelled, and the "
+                          "value of the work to the business is held out of the score",
+                          "a dividend is validly declared and paid in the income year; the year-end cash screen "
+                          "does not attest to cash on the decision or payment date",
+                          "administrative cost is not modelled: a dividend resolution may cost more than a "
+                          "small shielding gain",
                           "an asset acquired in 2027 is planned, not an existing carryforward; operations and the "
                           "asset's own economics are held fixed"],
         "classes_are_not_guarantees": "These classes describe the evidence available to the engine, not "

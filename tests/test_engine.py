@@ -50,20 +50,20 @@ class Search(unittest.TestCase):
 
     def test_projected_fact_is_conditional(self):
         for m in self.paths:
-            if "son=yes" in m["choices"]:
+            if "daughter=yes" in m["choices"]:
                 self.assertIn(m["status"], (engine.CONDITIONAL, engine.INTERPRETIVE))
 
     def test_timing_is_deferral_not_saving(self):
-        by = {tuple(sorted(m["choices"])): m for m in self.paths}
+        by = {(m["branch"], tuple(sorted(m["choices"]))): m for m in self.paths}
         for m in self.paths:
             if "oven=acquire_2026" in m["choices"]:
-                other = by[tuple(sorted(c.replace("acquire_2026", "acquire_2027") for c in m["choices"]))]
+                other = by[(m["branch"], tuple(sorted(c.replace("acquire_2026", "acquire_2027") for c in m["choices"])))]
                 self.assertLess(m["tax_paid_this_year"], other["tax_paid_this_year"])
                 self.assertEqual(m["score"], other["score"])
 
     def test_an_unbought_asset_changes_nothing(self):
         picked = [engine.Choice(k, k, engine.SUPPORTED) for k in
-                  ("oven=acquire_2026", "mixer=saldo", "laptop=expense", "boat=no", "son=no", "spouse=no")]
+                  ("oven=acquire_2026", "mixer=saldo", "laptop=expense", "boat=no", "daughter=no", "spouse=no")]
         without = [c for c in picked if c.key != "boat=no"]
         a = engine.evaluate(COMPANY, self.r, picked, 500000, 0)
         b = engine.evaluate(COMPANY, self.r, without, 500000, 0)
@@ -92,6 +92,40 @@ class SophiesCases(unittest.TestCase):
         self.assertTrue(all(m["salary"] == 0 for m in paths))
         self.assertIn("salary>0", {x["choice"] for x in refused})
 
+    def test_better_evidenced_zero_salary_path_survives(self):
+        c = self.variant(facts__owner_works_in_company="unknown")
+        _, paths, _ = engine.search(c, CORPUS)
+        zero = [m for m in paths if m["branch"] == "no salary" and m["status"] == engine.SUPPORTED]
+        self.assertTrue(zero)
+        self.assertIn(zero[0]["certainty"], {m["certainty"] for m in engine.frontier(paths)})
+        self.assertGreaterEqual(zero[0]["owner_cash"], c["economy"]["owner_cash_need"])
+
+    def test_year_mismatch_is_refused(self):
+        c = json.loads(json.dumps(COMPANY)); c["income_year"] = 2027
+        with self.assertRaises(engine.OutOfModel):
+            engine.search(c, CORPUS)
+
+    def test_unknown_option_is_refused(self):
+        c = json.loads(json.dumps(COMPANY)); c["assets"][0]["options"].append("lease")
+        with self.assertRaises(engine.OutOfModel):
+            engine.search(c, CORPUS)
+
+    def test_minor_or_earning_hire_is_refused(self):
+        for k, v in (("age", 12), ("other_earnings", 300000)):
+            c = json.loads(json.dumps(COMPANY)); c["family_hires"][0][k] = v
+            with self.assertRaises(engine.OutOfModel):
+                engine.search(c, CORPUS)
+
+    def test_missing_economy_field_is_refused(self):
+        c = json.loads(json.dumps(COMPANY)); del c["economy"]["opening_unused_shielding"]
+        with self.assertRaises(engine.OutOfModel):
+            engine.search(c, CORPUS)
+
+    def test_dividend_sample_includes_both_ends(self):
+        r = engine.Rules(CORPUS)
+        e = dict(COMPANY["economy"], distributable_equity=9000)
+        self.assertEqual(engine.candidate_dividends(r, e, 10000), [0, 1080, 9000])
+
     def test_projected_owner_work_is_conditional(self):
         c = self.variant(facts__owner_works_in_company="projected")
         _, paths, _ = engine.search(c, CORPUS)
@@ -112,9 +146,9 @@ class SophiesCases(unittest.TestCase):
         self.assertEqual(engine.family_tax(r, 60000), 0)
         self.assertGreater(engine.family_tax(r, 120000), 0)
         c = json.loads(json.dumps(COMPANY))
-        c["family_hires"][1]["salary"] = 60000
+        c["family_hires"][1].update(salary=60000, hours=240)
         both = [engine.Choice(k, k, engine.SUPPORTED) for k in
-                ("oven=acquire_2027", "mixer=saldo", "laptop=expense", "boat=no", "son=yes", "spouse=yes")]
+                ("oven=acquire_2027", "mixer=saldo", "laptop=expense", "boat=no", "daughter=yes", "spouse=yes")]
         self.assertEqual(engine.evaluate(c, r, both, 500000, 0)["family_net"], 120000)
 
     def test_dividend_uses_the_shielding_kink(self):

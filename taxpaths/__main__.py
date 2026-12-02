@@ -33,82 +33,94 @@ def table(paths, n, front=()):
               f"{kr(m['tax_paid_this_year'])[1:]} {kr(m['score'])[1:]}  {short(m['choices'])}")
 
 
-def twin(paths, m, a, b):
-    """The path that differs from m only by choice a -> b."""
+def twin(paths, m, a, b, same_pay=False):
+    """The path that differs from m only by choice a -> b (in the same salary branch)."""
     want = sorted(c.replace(a, b) for c in m["choices"])
-    return next((x for x in paths if sorted(x["choices"]) == want), None)
+    for x in paths:
+        if sorted(x["choices"]) == want and x["branch"] == m["branch"]:
+            if same_pay and (x["salary"], x["dividend"]) != (m["salary"], m["dividend"]):
+                continue
+            return x
+    return None
 
 
-def compare(title, x, y, verdict):
+def compare(title, x, y, rows, verdict):
     print(f"   {title}")
-    print(f"     tax paid this year  {kr(x['tax_paid_this_year'])} vs {kr(y['tax_paid_this_year'])}")
-    print(f"     score               {kr(x['score'])} vs {kr(y['score'])}")
-    print(f"     evidence            {x['status']:>11} vs {y['status']:>11}")
-    print(f"     {verdict}")
+    for label, key in rows:
+        print(f"     {label:<26}{kr(x[key])} vs {kr(y[key])}   ({x[key] - y[key]:+,.0f})".replace(",", " "))
+    print(f"     evidence{'':<18}{x['status']:>11} vs {y['status']:>11}")
+    for line in verdict:
+        print(f"     {line}")
+
+
+CASH = [("tax paid this year", "tax_paid_this_year"), ("company cash at year end", "company_cash_end"),
+        ("owner's cash", "owner_cash"), ("owner and company (scored)", "owner_and_company")]
 
 
 def demo(company, corpus):
     r, paths, refused = engine.search(company, corpus)
     front = engine.frontier(paths)
     e = company["economy"]
-    print(f"{company['name']}, income year {company['income_year']}.")
+    print(f"{company['name']}, income year {company['income_year']}. A fictional bakery: every number below")
+    print("is this company's, under this sketch's model, not a general rule.")
     print(f"Profit before the owner's pay: {kr(e['profit_before_owner_costs']).strip()} kr. "
           f"The owner needs {kr(e['owner_cash_need']).strip()} kr to live on this year.\n")
 
-    print(f"1. {len(paths)} combinations of the company's choices that pass the modelled checks (assets,")
-    print("   their timing and treatment, family hires), each searched for its best salary and dividend:")
-    print("   a 10 000 kr grid plus every point where the corpus's tax function bends. The score is an")
-    print("   illustrative nominal sum (see the end). * marks the paths nothing beats on score and certainty.\n")
+    print(f"1. {len(paths)} paths: for each combination of the company's choices that passes the modelled")
+    print("   checks, the best sampled salary-and-dividend, once with a salary and once without.")
+    print("   * marks the paths nothing beats on both score and evidence.\n")
     table(paths, 8, front)
 
     s = next(m for m in paths if m["status"] == engine.SUPPORTED)
-    print(f"\n2. The best fully supported path is {engine.strategy_id(s)}: salary {kr(s['salary']).strip()} kr.")
-    print("   That is exactly the 4th bracket-tax threshold. For this modelled owner, with no other")
-    print("   income, a krone of salary above it costs more than the same krone taken as dividend after")
-    print("   corporate tax; below it, less. Nobody told the engine where to stop: it found the break")
-    print("   among the points where the hand-transcribed 2026 table bends.")
-    lo, hi = s["dividend_range"]
-    print(f"   Its dividend, {kr(s['dividend']).strip()} kr, is the amount that uses this year's shielding deduction")
-    print(f"   in full. Sampled dividends from {kr(lo).strip()} to {kr(hi).strip()} kr score within 500 kr of it, subject")
-    print("   to the dividend checks the sketch does not make. Profit left in the company still owes")
-    print("   dividend tax when it leaves, so paying out now or later changes this year's tax far more")
-    print("   than the nominal total. The engine leaves that choice to the owner.")
+    print(f"\n2. The best path whose facts are all established: {engine.strategy_id(s)}.")
+    print(f"   Salary {kr(s['salary']).strip()} kr: exactly where the 4th bracket-tax step begins. For this owner,")
+    print("   with no other income, salary below it costs less than the same krone as dividend after")
+    print("   corporate tax, and more above it. That much any free salary-or-dividend calculator will")
+    print("   tell you. What follows is what a calculator does not do: the choices together.")
+    print(f"   (Its dividend, {kr(s['dividend']).strip()} kr, merely uses this year's shielding allowance, worth")
+    print("   about 400 kr. A dividend resolution probably costs more than that, which the sketch does not count.)")
 
-    print("\n3. Saving, or deferral?")
-    base = next((m for m in paths if "oven=acquire_2026" in m["choices"] and m["status"] == engine.SUPPORTED), None)
-    other = base and twin(paths, base, "oven=acquire_2026", "oven=acquire_2027")
-    if base and other:
-        compare("Taking delivery of the oven in December rather than January:", base, other,
-                "Less tax this year; the same nominal score only if every later deduction is used at\n     2026 rates. The difference this year is solid; the full-life tie is the model's assumption.")
-    m2 = base
-    m1 = m2 and twin(paths, m2, "mixer=saldo", "mixer=short_life_expense")
-    if m1 and m2:
-        compare("Deducting the used mixer at once rather than depreciating it:", m1, m2,
-                "Again deferral, and on a judgement about the mixer's remaining life: interpretive.")
+    print("\n3. What the score hides.")
+    base = next((m for m in paths if f"oven=acquire_{company['income_year']}" in m["choices"]
+                 and m["status"] == engine.SUPPORTED and m["branch"] == "salary"), None)
+    y0, y1 = f"acquire_{company['income_year']}", f"acquire_{company['income_year'] + 1}"
+    jan = base and twin(paths, base, f"oven={y0}", f"oven={y1}", same_pay=True)
+    if base and jan:
+        compare("Oven delivered in December rather than January:", base, jan, CASH, [
+            "This year's tax falls; the company has the oven's price less in cash at year end.",
+            "The scores tie only if every later deduction is used at this year's rates: that is the",
+            "model's assumption. The annual difference is the solid part."])
+    hire = base and twin(paths, base, "daughter=no", "daughter=yes", same_pay=True)
+    if base and hire:
+        compare("Paying the daughter for 300 hours, or not:", hire, base,
+                CASH + [("daughter's own net pay", "family_net"), ("household score", "score")], [
+            "The household score rises only because her pay, which is hers, is counted in it.",
+            "For the owner and the company alone it is a cost, before valuing the work she does.",
+            "So the hire has to be justified by the work, not by the tax. The path is conditional:",
+            "the hours have not been worked yet."])
 
     a = paths[0]
     if a is not s:
         print(f"\n4. The highest score, {engine.strategy_id(a)}, rests on weaker evidence ({a['status']}):")
-        for reason in a["reasons"]:
+        for reason in dict.fromkeys(a["reasons"]):
             print(f"   - {reason}")
-        print(f"   It scores {kr(a['score'] - s['score']).strip()} kr more than {engine.strategy_id(s)}, if that holds, and only because")
-        print("   the son's pay, which is his, is counted in a joint household score.")
+    if engine.classify_fact(company, "owner_works_in_company", "")[0] != engine.SUPPORTED:
+        z = next((m for m in paths if m["branch"] == "no salary"), None)
+        if z:
+            print(f"\n   The owner's work is not established, so the zero-salary path {engine.strategy_id(z)} is kept:")
+            print(f"   dividend {kr(z['dividend']).strip()} kr, owner's cash {kr(z['owner_cash']).strip()} kr, {z['status']}.")
 
     print("\n5. Refused, whatever they would have saved:")
     for x in refused:
-        for reason in x["reasons"]:
+        for reason in dict.fromkeys(x["reasons"]):
             print(f"   - {reason}")
 
-    print(f"\nEvery path has a decision record:  python3 -B -m taxpaths record {engine.strategy_id(s)}")
     rec = engine.record(company, corpus, r, s)
-    print("\nBeside every result:")
-    print("   Values assumed rather than read:")
-    for a_ in r.assumptions(r.used):
-        print(f"   - {a_['value']} = {a_['assumed']}: {a_['source']}")
-    print("   Not checked: " + "; ".join(rec["not_checked"]) + ".")
-    print("   The score assumes:")
-    for x in rec["score_assumes"]:
-        print(f"   - {x}")
+    assumed = "; ".join(f"{a_['value']} = {a_['assumed']}" for a_ in r.assumptions(r.used))
+    print(f"\nAssumed rather than read: {assumed}.")
+    print("Not checked: " + "; ".join(rec["not_checked"]) + ".")
+    print("The score is an illustrative nominal sum, and salary and dividend are sampled, not solved.")
+    print(f"Every assumption, for any path:  python3 -B -m taxpaths record {engine.strategy_id(s)}")
 
 
 def main(argv=None):
