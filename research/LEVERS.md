@@ -150,17 +150,22 @@ What the method cannot see is in **Walls**, at the end.
   |---|---|---|---|---|
   | BFU 8/18 | shares to several children's holdings | stayed largest owner | values at least five times the negative basis | not caught |
   | BFU 20/2021 | 30 M of listed shares to children's holdings | kept part of the holding | "en reell formuesreduksjon for giver og en reell berikelse av mottakerne"; tax avoided "betydelig mindre enn de verdier som gis bort" | not caught |
-  | BFU 12/2022 | operating company to an heir's holding | yes; giver's age; heir runs related business | assets about 6.5 M, latent tax about 7.7 M | not caught |
+  | BFU 12/2022 | operating company to an heir's holding | yes; giver's age; heir runs related business | underlying assets estimated at 6.54 M (shares not valued); latent tax 6.336 M at the time of the request, 7.744 M at the later rate | not caught |
   | BFU 9/2023 | all shares, generational handover | full ownership and control given up | value 38 M, latent tax 13 M | not caught |
   | **BFU 8/2023** | **90 % non-voting B-shares to one heir's holding** | **no: kept all voting A-shares and the dividend decision; gift letter bars sale outside the family** | **negative basis 11.5 M above the gift's value of 9 M** | **caught** |
 
-- **The test, as the rulings apply it:** the purpose test is objective, so
-  what counts is what the transaction *does*. A real handover of ownership
-  and control, with real value large next to the tax effect, stands.
-  Giving away mostly a tax position while keeping control falls: in 8/2023
-  "Det skjer ingen overføring av kontrollen over selskapet".
-- **Scale:** ordinary family businesses. BFU 12/2022 concerned a company
-  with about 6.5 million kroner in assets.
+- **What the rulings weigh (not a rule):** the purpose test is objective,
+  so what counts is what the transaction does. The rulings weigh together:
+  whether control and real value pass to the heirs, the size of the tax
+  effect next to the value given, the giver's age, the heir's own business,
+  and restrictions on the recipient. No single factor decides. BFU 8/18 let
+  the gift stand although the giver stayed the largest owner, so handing over
+  control is not a necessary condition. BFU 8/2023 shows how retained
+  control, restricted disposal and a large tax effect can count together:
+  "Det skjer ingen overføring av kontrollen over selskapet". Measures across
+  rulings are not comparable (asset estimates, share values, latent tax at
+  different rates), so no value ratio should be read across them. Corrected
+  after Sophie's review; my first summary called this a clean line.
 - **A guard against a trick (text, BFU 20/2021):** each transfer is judged
   on its own, otherwise taxpayers could "henge aksjer med negativ
   inngangsverdi og lav eller ingen reell verdi, på gaveoverføringer av andre
@@ -180,6 +185,9 @@ What the method cannot see is in **Walls**, at the end.
 ## Refusals: closed holes and the line
 
 ### R1. Loans from the company to the owner (closed 7 October 2015)
+- **Measured (text, same proposition, 5.1.3):** loans to personal owners
+  from companies with fewer than six owners rose from 6,7 mrd. kroner in
+  2006 to 22,1 mrd. kroner in 2013 (figures found by Sophie).
 - **The move, in the government's words:** "Lån fra selskap til personlig
   aksjonær har økt betydelig etter innføringen av aksjonærmodellen ...
   Ved å ta opp lån kan aksjonæren få tilgang på midlene til private formål
@@ -234,7 +242,7 @@ What the method cannot see is in **Walls**, at the end.
   taxed (regjeringen.no press release, 15 Oct 2025).
 - **Scale:** property companies. Not a small-company move.
 
-### R7. Buying a paid-in capital position (open, contested, about 10 billion kroner)
+### R7. Buying a paid-in capital position (rules unchanged, arrangements contested)
 - **Source (text):** Finansdepartementet, høringsnotat "Endringer i reglene
   om skattemessig innbetalt kapital", 15.10.2025, sak 25/5850, 2.2.2–2.2.3.
 - **Why it exists:** the paid-in capital position follows each share when
@@ -261,9 +269,15 @@ What the method cannot see is in **Walls**, at the end.
 - **Size:** "omfanget av skattemessige tilpasninger har vært økende";
   "omtvistet beløp i de pågående omgåelsessakene totalt er om lag 10 mrd.
   kroner".
-- **Status:** two alternative fixes consulted on; still "til vurdering"
-  with no change from 2027 (**secondary**: Prop. 1 LS (2026–2027) as quoted
-  by search; NOU 2026: 9 recommends following up).
+- **Status (text, Prop. 1 LS (2026–2027), ch. 16):** "fortsatt til
+  vurdering i departementet. Det foreslås derfor ikke endringer med virkning
+  fra 1. januar 2027". The anti-avoidance rule "kan anvendes ved
+  skattemotiverte tilpasninger", citing Borgarting lagmannsrett 24 Nov 2025
+  (LB-2024-93254), "som nå er rettskraftig". NOU 2026: 9 supports changing
+  the rules without choosing an alternative.
+- **Read the 10 billion carefully:** it is the amount disputed across
+  pending anti-avoidance cases involving paid-in capital, as the
+  consultation reported. It is not tax lost, and not one lawful arrangement.
 - **Scale:** a wealthy owner's move. It needs a seller with suitable shares,
   merger engineering and readiness to litigate.
 - **The engine refuses it.** Listed because it shows what the field looks
@@ -289,13 +303,13 @@ What the method cannot see is in **Walls**, at the end.
 Each wall is described as precisely as I could establish it, with what is
 confirmed and what is not.
 
-### W1. Planners know first
-Every closure above was described by the government only after the
-arrangement had spread: loans to owners "increased considerably" for nine
-years (2006–2015) before the rule changed. The proposition is the first
-public description. Until then the knowledge lived with advisers and their
-clients. **The fingerprint method maps closed holes; it cannot see open
-ones.** The open ones appear only in consultations (L1, L8) or not at all.
+### W1. A likely wall: planners know first
+Loans to owners grew from 6,7 to 22,1 mrd. kroner (2006–2013) before the
+2015 rule. That documents a long window; it does not date when advisers
+first knew. And a catalogue built from closure documents will find
+descriptions dated at closure, so this wall is a likely reading, not a
+finding. **The fingerprint method maps closed boundaries; it cannot see open
+arrangements.** Those appear in consultations (L1, L8, R7) or not at all.
 
 ### W2. Where the line runs is decided case by case
 The line between planning and avoidance (§ 13-2) and between market and
@@ -320,7 +334,7 @@ settles it is practice: audits, settlements, complaints, rulings.
 ### W3b. The line exists, but is scattered across rulings
 L12 shows the pattern: the same kind of gift was caught once and let
 through four times. Each ruling is public and readable. What was scarce was
-the side-by-side reading: five rulings, the facts that differed, one table.
+the side-by-side reading: five rulings, the factors each weighed, one table.
 That took an afternoon here. **This wall turned out to be thin.** It is
 mostly the cost of reading many long documents and comparing them, which is
 exactly the cost an open corpus removes. The limit is that each ruling binds
