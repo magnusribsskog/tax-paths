@@ -36,7 +36,7 @@ These labels describe the evidence the engine had. They are not promises about w
 
 ## The bet underneath
 
-The machine did not read the law. I transcribed fifteen values from the table by hand and wrote down which facts each rule needs. The sketch shows that once someone has done that, the consequences for any company are cheap to recompute and easy for anyone to check. Nobody seriously doubted that.
+The machine did not read the law. I transcribed fifteen values from the table by hand and wrote down which facts each rule needs. The sketch shows that once someone has done that, the consequences for companies within the model are cheap to recompute and easy for anyone to check. Nobody seriously doubted that.
 
 The roadmap's real wager is the other half: that statute, guidance and rulings can be turned into reviewed, applicable rules cheaply and reliably enough to trust. Nothing here shows that. It is the expensive part, and it is where the next milestone has to earn its keep.
 

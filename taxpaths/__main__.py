@@ -8,6 +8,8 @@ from pathlib import Path
 from . import engine
 
 HERE = Path(__file__).resolve().parent.parent
+DEFAULT_COMPANY = HERE / "examples" / "fjellbakst.json"
+DEFAULT_RULES = HERE / "rules" / "no-2026.json"
 
 
 def kr(x):
@@ -77,8 +79,9 @@ def demo(company, corpus):
     print("   with no other income, salary below it costs less than the same krone as dividend after")
     print("   corporate tax, and more above it. That much any free salary-or-dividend calculator will")
     print("   tell you. What follows is what a calculator does not do: the choices together.")
-    print(f"   (Its dividend, {kr(s['dividend']).strip()} kr, merely uses this year's shielding allowance, worth")
-    print("   about 400 kr. A dividend resolution probably costs more than that, which the sketch does not count.)")
+    print(f"   (Its dividend, {kr(s['dividend']).strip()} kr, uses this year's shielding allowance: about 400 kr in")
+    print("   this score, with unused future shielding unpriced. A resolution could cost more; M0 does not")
+    print("   estimate that cost.)")
 
     print("\n3. What the score hides.")
     base = next((m for m in paths if f"oven=acquire_{company['income_year']}" in m["choices"]
@@ -87,7 +90,7 @@ def demo(company, corpus):
     jan = base and twin(paths, base, f"oven={y0}", f"oven={y1}", same_pay=True)
     if base and jan:
         compare("Oven delivered in December rather than January:", base, jan, CASH, [
-            "This year's tax falls; the company has the oven's price less in cash at year end.",
+            "This year's tax falls, but the cash outlay exceeds the current tax relief.",
             "The scores tie only if every later deduction is used at this year's rates: that is the",
             "model's assumption. The annual difference is the solid part."])
     hire = base and twin(paths, base, "daughter=no", "daughter=yes", same_pay=True)
@@ -125,8 +128,8 @@ def demo(company, corpus):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="taxpaths", description=__doc__)
-    p.add_argument("--company", default=HERE / "examples" / "fjellbakst.json")
-    p.add_argument("--rules", default=HERE / "rules" / "no-2026.json")
+    p.add_argument("--company", default=DEFAULT_COMPANY)
+    p.add_argument("--rules", default=DEFAULT_RULES)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="a narrated run on the fictional bakery")
     s = sub.add_parser("strategies", help="the frontier, as a table")
@@ -138,6 +141,11 @@ def main(argv=None):
 
     company, corpus = engine.load_json(a.company), engine.load_json(a.rules)
     if a.cmd == "demo":
+        # The narration is written for the bundled bakery. Run on any other file it would tell
+        # that bakery's story about someone else's numbers, so it refuses other inputs.
+        if Path(a.company).resolve() != DEFAULT_COMPANY or Path(a.rules).resolve() != DEFAULT_RULES:
+            sys.exit("demo narrates the bundled fictional bakery and rules only; "
+                     "use strategies, record or rejected for other files.")
         try:
             return demo(company, corpus)
         except engine.OutOfModel as err:

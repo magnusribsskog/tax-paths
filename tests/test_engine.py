@@ -157,5 +157,20 @@ class SophiesCases(unittest.TestCase):
         self.assertEqual(best["dividend"], round(30000 * 0.036))
 
 
+class DemoIsBound(unittest.TestCase):
+    def test_demo_refuses_other_files(self):
+        import subprocess, sys, tempfile
+        c = json.loads(json.dumps(COMPANY)); c["facts"]["owner_works_in_company"] = "false"
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(c, f)
+        out = subprocess.run([sys.executable, "-B", "-m", "taxpaths", "--company", f.name, "demo"],
+                             cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(out.returncode, 0)
+        self.assertNotIn("4th bracket", out.stdout)
+        ok = subprocess.run([sys.executable, "-B", "-m", "taxpaths", "--company", f.name, "strategies"],
+                            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
