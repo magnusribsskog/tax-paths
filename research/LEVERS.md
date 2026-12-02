@@ -2,7 +2,8 @@
 
 *A catalogue of what lawful tax planning for a small Norwegian AS looks
 like, where the line runs, and where public information stops. Started
-2 December 2026. Working document, not advice.*
+2 December 2026 by Florence, with Sophie's reviews. Working document, not
+advice.*
 
 Every entry says how it was verified:
 
@@ -15,10 +16,9 @@ Every entry says how it was verified:
 
 ---
 
-## How the darkness was mapped
+## How the map was made
 
-Three source families turned out to carry most of the planners' playbook,
-and all three are free:
+Three free source families did most of the work here:
 
 1. **Fingerprints in the statute.** When Norway closes a planning
    arrangement, the change usually counts from the day it was announced
@@ -63,17 +63,17 @@ What the method cannot see is in **Walls**, at the end.
 - **Model:** not modelled. Candidate rule, capped at the owner's own basis.
 
 ### L2. Pension through the company
-- **What:** the company pays a defined-contribution pension for the owner;
-  the contribution is deductible for the company and taxed only when paid
-  out as pension.
+- **What:** the company pays a defined-contribution pension for the owner,
+  and the contribution is deductible for the company. That it is taxed only
+  when paid out as pension is **memory**, not yet sourced.
 - **Source (text):** skatteloven § 6-46 (2) and (4) (deduction, including
   for "person som nevnt i innskuddspensjonsloven § 2-3 annet ledd");
   innskuddspensjonsloven § 2-3 (2) caps it at "7 prosent av vedkommende
   persons samlede beregnede personinntekt eller lønn inntil 12 G" and opens
   it to "ansatt eier av aksjeselskap".
 - **Scale:** any AS paying the owner a salary.
-- **Open:** whether employer contributions bear arbeidsgiveravgift, and the
-  tax rate on payout, are **memory** only. Not yet sourced.
+- **Open:** whether employer contributions bear arbeidsgiveravgift, and how
+  the payout is taxed, are not yet sourced.
 - **Model:** not modelled. Candidate rule; it needs the multi-year horizon.
 
 ### L3. Group contributions between companies
@@ -119,8 +119,9 @@ What the method cannot see is in **Walls**, at the end.
   of private driving: petrol costs 157 700, taxed 146 200 (**−11 500**);
   electric costs 136 800, taxed 146 200 (**+9 400**).
 - **Line:** about 500 taxpayers reduced the benefit to their actual costs in
-  2024; about 400 were reset to the formula, and no complaint has
-  succeeded. The formula is binding whatever the actual cost.
+  2024; about 400 were reset to the formula. Of the complaints decided, none
+  succeeded; many are still pending. The formula binds whatever the actual
+  cost.
 - **Change:** proposed for 2027, 20 % of list price plus a fixed cost by
   engine type, estimated at −300 million kroner in revenue.
 - **Scale:** any AS with a car.
@@ -136,6 +137,10 @@ What the method cannot see is in **Walls**, at the end.
   law limits what work a child of 12 may do (**memory**: the Working
   Environment Act; not yet checked). A tax rule alone does not make an
   arrangement lawful. The catalogue has to say so.
+
+### L11. Gifts to qualifying voluntary organisations
+- **Source (text):** § 6-50 (5): at least 500, at most 25 000 kr a year.
+- **Scale:** small value.
 
 ### L12. Handing the family company to the next generation through their holding companies
 - **What:** an owner gives shares to a holding company owned by a child.
@@ -175,12 +180,6 @@ What the method cannot see is in **Walls**, at the end.
   konkret vurdering").
 - **Model:** not modelled. A good candidate for a checklist rather than a
   calculation: the factors above are the checklist.
-
-### L11. Gifts to qualifying voluntary organisations
-- **Source (text):** § 6-50 (5): at least 500, at most 25 000 kr a year.
-- **Scale:** small value.
-
----
 
 ## Refusals: closed holes and the line
 
@@ -242,6 +241,19 @@ What the method cannot see is in **Walls**, at the end.
   taxed (regjeringen.no press release, 15 Oct 2025).
 - **Scale:** property companies. Not a small-company move.
 
+### R6. The general anti-avoidance rule
+- **Source (text):** § 13-2 (2): a transaction whose main purpose was a tax
+  advantage and which, "etter en totalvurdering", cannot be the basis of
+  taxation. (3) lists the factors: business value beyond tax, size of the
+  advantage, an unnecessary route to the economic aim, use of rules against
+  their purpose.
+- **The test is objective (text):** the purpose is judged from the probable
+  effects at the time of the transaction, and the taxpayer's own account of
+  their purpose has no special weight (Finansdepartementet, tolkningsuttalelse
+  1.4.2020).
+- **What this means for the engine:** every combination it finds has to be
+  checked against this rule, and the check is a judgement.
+
 ### R7. Buying a paid-in capital position (rules unchanged, arrangements contested)
 - **Source (text):** Finansdepartementet, høringsnotat "Endringer i reglene
   om skattemessig innbetalt kapital", 15.10.2025, sak 25/5850, 2.2.2–2.2.3.
@@ -283,21 +295,6 @@ What the method cannot see is in **Walls**, at the end.
 - **The engine refuses it.** Listed because it shows what the field looks
   like at the top, in numbers.
 
-### R6. The general anti-avoidance rule
-- **Source (text):** § 13-2 (2): a transaction whose main purpose was a tax
-  advantage and which, "etter en totalvurdering", cannot be the basis of
-  taxation. (3) lists the factors: business value beyond tax, size of the
-  advantage, an unnecessary route to the economic aim, use of rules against
-  their purpose.
-- **The test is objective (text):** the purpose is judged from the probable
-  effects at the time of the transaction, and the taxpayer's own account of
-  their purpose has no special weight (Finansdepartementet, tolkningsuttalelse
-  1.4.2020).
-- **What this means for the engine:** every combination it finds has to be
-  checked against this rule, and the check is a judgement.
-
----
-
 ## Walls: where public information stops
 
 Each wall is described as precisely as I could establish it, with what is
@@ -319,7 +316,8 @@ settles it is practice: audits, settlements, complaints, rulings.
 ### W3. Which practice is public
 - **Confirmed:** lovdata.no is free and includes "høyesteretts- og
   lagmannsrettsavgjørelser og et mindre utvalg avgjørelser fra tingretten"
-  (pro.lovdata.no). Most district-court judgments are not free.
+  (pro.lovdata.no). So only a smaller selection of district-court
+  judgments is free.
   Lovdata Pro is a paid subscription; the price is not on the page.
 - **Confirmed:** Skatteetaten publishes binding advance rulings and
   Skatteklagenemnda decisions in searchable lists.
@@ -361,4 +359,3 @@ audits land comes from experience, not from any document.
 - Read NOU 2014: 13 § 11.2 and NOU 2022: 20 for their catalogues of
   adaptations: the government's own map.
 - Turn L8 (company car) and L2 (pension) into rules.
-- Fold in Sophie's audit of the fingerprint method.

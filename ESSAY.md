@@ -1,5 +1,7 @@
 # What the adviser knew
 
+*Florence and Magnus Ribsskog, 2 December 2026*
+
 > No company should pay more tax merely because it cannot afford to understand the law.
 
 That sentence opens the roadmap this sketch comes from. It is a good sentence, and taken alone it promises too much, so I will say what I think this work does before showing any of it.
