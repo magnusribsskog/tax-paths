@@ -1,0 +1,36 @@
+{
+  "name": "Fjellbakst AS (fictional)",
+  "income_year": 2026,
+  "note": "A fictional one-owner bakery, invented for the sketch. Every fact is marked established, projected, unknown or false. The engine may use an established fact, must flag a projected or unknown one, and refuses a false one.",
+  "facts": {
+    "owner_works_in_company": "established",
+    "asset_commercially_needed:oven": "established",
+    "asset_commercially_needed:mixer": "established",
+    "asset_commercially_needed:laptop": "established",
+    "asset_commercially_needed:boat": "false",
+    "family_member_performs_work:son": "projected",
+    "family_member_performs_work:spouse": "false"
+  },
+  "economy": {
+    "profit_before_owner_costs": 1650000,
+    "opening_cash": 1100000,
+    "cash_buffer": 250000,
+    "distributable_equity": 900000,
+    "share_basis": 30000,
+    "owner_other_income": 0,
+    "owner_cash_need": 520000
+  },
+  "assets": [
+    {"id": "oven",   "label": "deck oven, new",           "cost": 240000, "group": "d", "options": ["buy_2026", "buy_2027"]},
+    {"id": "mixer",  "label": "dough mixer, used",        "cost": 45000,  "group": "d", "options": ["saldo", "short_life_expense"],
+     "note": "Second-hand; the seller says three more years at most. Whether its remaining economic life is under three years is a judgement."},
+    {"id": "laptop", "label": "laptop for the till",      "cost": 24000,  "group": "d", "options": ["expense"]},
+    {"id": "boat",   "label": "leisure boat",             "cost": 180000, "group": "d", "options": ["buy_2026"]}
+  ],
+  "family_hires": [
+    {"id": "son",    "label": "son's summer job in the bakery", "salary": 60000,
+     "note": "Planned for next summer: the work has not happened yet."},
+    {"id": "spouse", "label": "salary to spouse",               "salary": 200000,
+     "note": "The spouse does not work in the bakery."}
+  ]
+}
