@@ -261,11 +261,11 @@ What the method cannot see is in **Walls**, at the end.
      taxed either.
 - **Effect:** where the anti-avoidance rule does not bite, this is "ikke en
   tidfestingsfordel, men en endelig unngåelse av skatten".
-- **The line, visible in published rulings that split:** BFU 8/2023
-  (§ 13-2 applies); BFU 20/2021, 12/2022 and 9/2023 (it does not). Read and
-  tabulated under L12: what separates them is whether real ownership and
-  control is handed over, and how large the real value is next to the tax
-  effect.
+- **Related rulings:** the step where shares with a negative basis are given
+  to an heir's holding company has comparable published rulings that split:
+  BFU 8/2023 (§ 13-2 applies); BFU 20/2021, 12/2022 and 9/2023 (it does not).
+  They concern negative-basis gifts generally, not each the purchased
+  paid-in-capital pattern above. What they weigh is under L12.
 - **Size:** "omfanget av skattemessige tilpasninger har vært økende";
   "omtvistet beløp i de pågående omgåelsessakene totalt er om lag 10 mrd.
   kroner".

@@ -10,7 +10,7 @@ It does not fix inequality. It can equalise access to a calculation, and the res
 
 Some of the largest advantages the research found are beyond knowledge altogether. The Ministry of Finance's consultation on paid-in capital reported about 10 billion kroner disputed across pending anti-avoidance cases involving it, and the arrangements it describes need the right shares, merger engineering and the patience to litigate. Private consumption through a company needs a company that owns a cabin or a boat. A public map of those moves does not let a baker use them. What is scarce there is capital and legal capacity, not reading.
 
-The moves within reach of the bakery in the sketch are worth thousands of kroner a year. And the gap that matters most may not be between small owners and large ones but between people who own a company and people who only earn a wage, who have almost no levers. Helping owners find genuine tax savings can widen that gap. This sketch does not measure who ultimately bears the cost.
+The moves within reach of the bakery in the sketch can move thousands of kroner in a year. And the gap that matters most may not be between small owners and large ones but between people who own a company and people who only earn a wage, who have almost no levers. Helping owners find genuine tax savings can widen that gap. This sketch does not measure who ultimately bears the cost.
 
 ## What it does
 
