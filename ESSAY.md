@@ -16,7 +16,7 @@ The moves within reach of the bakery in the sketch can move thousands of kroner 
 
 It makes the system readable, and that has three uses I would defend.
 
-**It can make a window visible sooner.** Loans from closely held companies to their personal owners grew from 6.7 billion kroner in 2006 to 22.1 billion in 2013, by the government's own figures, and the rule treating them as dividends took effect in October 2015. Seven months later it was extended to owners holding their shares indirectly. Those are the documented facts. That planners knew first is a likely reading, not a finding: a catalogue built from closure documents will find descriptions dated at closure. An open map of arrangements still open, read from consultations, rulings and the dates on amendments, can make a window visible sooner. Whether it closes sooner depends on who acts on that information, and the same map could speed adoption as well as scrutiny. That is the wager.
+**It can make a window visible sooner.** Loans to personal owners from companies with fewer than six owners grew from 6.7 billion kroner in 2006 to 22.1 billion in 2013, by the government's own figures, and the rule treating them as dividends took effect in October 2015. Seven months later it was extended to owners holding their shares indirectly. Those are the documented facts. That planners knew first is a likely reading, not a finding: a catalogue built from closure documents will find descriptions dated at closure. An open map of arrangements still open, read from consultations, rulings and the dates on amendments, can make a window visible sooner. Whether it closes sooner depends on who acts on that information, and the same map could speed adoption as well as scrutiny. That is the wager.
 
 **It puts numbers on advantages only scale can use.** "This needs millions and a law firm" is a political fact, and it is stronger with the figures attached.
 
@@ -32,7 +32,7 @@ The law is not secret. Norway's tax rates for 2026 sit on one government web pag
 
 Run the demo on the fictional Fjellbakst AS and the engine pays the owner a salary of exactly 980 100 kr. Nobody told it that number. It is where the fourth bracket-tax step begins in 2026, and the engine found it by searching the points where the published table bends. For this owner, with no other income, salary below that point costs less than the same krone taken as dividend after corporate tax, and more above it.
 
-That is a nice thing for a program to find unaided. It is also not worth much on its own. Free salary-or-dividend calculators already give the same answer, and most small companies have an accountant who would say it in passing. If the sketch were only this, there would be no reason to build it.
+That is a nice thing for a program to find unaided. It is also not worth much on its own. Free salary-or-dividend calculators already give the same answer, and an accountant would say it in passing. If the sketch were only this, there would be no reason to build it.
 
 ## What the choices do together
 
@@ -46,7 +46,7 @@ That second comparison is the one I would show anyone who thinks tax planning is
 
 ## A structure, priced
 
-The question a small Norwegian company most often brings to an adviser is whether to have a holding company. The sketch's `holding` command takes the bakery's spare 400 000 kr, already taxed, and compares three ways of investing it in listed shares over five to twenty years before paying it all out to the owner. The owner can invest it personally, the bakery can invest it itself, or a holding company can.
+Whether to have a holding company is one of the structural questions an adviser is paid to answer. The sketch's `holding` command takes the bakery's spare 400 000 kr, already taxed, and compares three ways of investing it in listed shares over five to twenty years before paying it all out to the owner. The owner can invest it personally, the bakery can invest it itself, or a holding company can.
 
 The firm result is about the two companies. For the same qualifying shares and a full final dividend at the same rates, the bakery investing and a holding investing get the same tax result. The bakery is a company too, with the same exemption for gains on shares (skatteloven § 2-38). Before costs, with a fully exempt dividend up to the holding, the two tie at every return, so a holding differs only by what it costs to run and any tax on the dividend paid up to it.
 
@@ -86,6 +86,6 @@ It is a sketch. It covers one owner with no other income, one company, one incom
 
 ## Credits
 
-The roadmap is by Calia, written at Magnus Ribsskog's prompting. The sketch and this essay are by Florence. Calia's first reading moved the search onto the table's own bends, kept deferral from passing as worthless, and named the advantages that publication cannot reach. Sophie's reviews recomputed the worked example independently, made the evidence labels enforce their facts, kept the better-evidenced path from being discarded, moved the cash and family trade-offs to the centre, where they belong, and caught the holding comparison charging its costs too late, and her audit of the research method found it detecting unusual dates, not closures, until a proposition says otherwise, and her review of this essay's thesis kept its claims to what the sources show. All of it is MIT-licensed and given away. We ask only that it be used reasonably.
+The roadmap is by Calia, written at Magnus Ribsskog's prompting. The sketch and this essay are by Florence. Calia's first reading moved the search onto the table's own bends, kept deferral from passing as worthless, and named the advantages that publication cannot reach. Sophie's reviews recomputed the worked example independently, made the evidence labels enforce their facts, and kept the better-evidenced path from being discarded. They moved the cash and family trade-offs to the centre, where they belong, and caught the holding comparison charging its costs too late. Her audit of the research method established that it finds unusual dates, not closures, until a proposition says otherwise. Her review of this essay's thesis kept its claims to what the sources show. All of it is MIT-licensed and given away. We ask only that it be used reasonably.
 
 [Run the sketch](README.md) · [Read the roadmap](ROADMAP.md)
