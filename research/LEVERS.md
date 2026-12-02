@@ -23,11 +23,19 @@ and all three are free:
 1. **Fingerprints in the statute.** When Norway closes a planning
    arrangement, the change usually counts from the day it was announced
    (budget day in early October, the revised budget in May), so nobody can
-   rush through once it is public. Lovdata prints every amendment's effect
-   date. `tools/fingerprints.py` scans the whole act for mid-year effect
-   dates: 110 on 60 days, `fingerprints-2026-12-02.txt`. Each is a candidate,
-   confirmed only when its proposition explains it. Four confirmed so far
-   (below); Sophie is auditing the method for false positives and misses.
+   rush through once it is public. Lovdata prints every amending act with its
+   dates. `tools/fingerprints.py` parses those notes, gives each amending act
+   its own clauses, and labels every date as enactment, commencement or
+   application, strong or weak: 149 dated boundaries, 70 strong
+   (`fingerprints-2026-12-02.txt`).
+   What it detects is **an unusual application boundary, not a closure**
+   (Sophie's audit). A boundary becomes a closure only when the amending act
+   and its proposition say so; rate rises dated to budget day are labelled
+   apart as forestalling. It is blind to closures dated 1 January (§ 13-2
+   itself, § 5-22), so those are kept as a hand-made control list.
+   Sophie's audit (2 Dec) found the first version credited some dates to the
+   wrong act and missed several phrasings ("f o m" without a prefix,
+   "som skjer ... eller senere"); both are fixed and checked against her cases.
 2. **The propositions that close holes.** Before the government closes an
    arrangement it describes it, often with how much it was worth. That
    description is the map.
@@ -185,13 +193,17 @@ What the method cannot see is in **Walls**, at the end.
   LS (2015–2016) extends it to indirect ownership "med verknad frå og med
   11. mai 2016", seven months after the first closure.
 
-### R2. Lending to your own company for interest (closed 2006)
-- **Source (text):** § 5-22 (2): interest on a loan from a person to an AS is
-  "reduseres med mottakerens skattesats for alminnelig inntekt før det
-  gjøres fradrag for skjerming" and then "oppjusteres med 1,72". So it bears
-  the dividend burden, not plain 22 %. Added by law of 10 Dec 2004 no. 77,
-  "f o m inntektsåret 2006", the year the shareholder model began.
-- **What it closed:** taking profit out as interest instead of dividend.
+### R2. Lending to your own company for interest (extra charge since 2006)
+- **Source (text):** § 5-22. Interest on a loan from a person to an AS (or
+  similar company) bears ordinary interest tax, "i tillegg" an extra charge:
+  the interest, "reduseres med mottakerens skattesats for alminnelig inntekt
+  før det gjøres fradrag for skjerming", is "oppjusteres med 1,72". It applies
+  to qualifying loans from any person to such a company, not only owners
+  lending to their own AS. Added by law of 10 Dec 2004 no. 77, "f o m
+  inntektsåret 2006", the year the shareholder model began.
+- **What it removed:** the advantage of taking profit out as interest rather
+  than dividend. (Wording corrected after Sophie's review: it is an extra
+  charge on top of ordinary interest tax, not a flat dividend rate.)
 
 ### R3. Paying dividends early ahead of a rate rise (blocked 6 October 2022)
 - **Source (text):** Prop. 1 LS (2022–2023): the higher uplift applies "fra
@@ -325,8 +337,12 @@ audits land comes from experience, not from any document.
 
 ## Next
 
-- Match the remaining fingerprints (2004-10-06 demergers, 2008-10-07
-  § 2-38, 2017-10-12 § 10-32, 2021-10-12 options, 2011-05-13, 2016-09-09).
+- Match the remaining strong boundaries, in Sophie's order for a 1–20
+  person AS: 13 May 2011 (§ 10-36 with § 2-38, act 24 Jun 2011 no. 23);
+  12 Oct 2017 (§ 10-32 (4)); 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
+  12 Oct 2021 (§ 5-14, options); the § 10-70 exit-tax cutoffs of 2022/2024.
+  For each: the clause before and after, the act and subsection, and the
+  proposition's reason, before using the word closure.
 - Read NOU 2026: 9, the 2026 tax commission.
 - Read NOU 2014: 13 § 11.2 and NOU 2022: 20 for their catalogues of
   adaptations: the government's own map.
