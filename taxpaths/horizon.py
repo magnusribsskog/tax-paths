@@ -72,8 +72,8 @@ ASSUMES = [
 
 EQUIVALENT = ("At one sale at the end, with no dividends from the shares and no shielding, an aksjesparekonto "
               "(ASK) gives the owner the same result as the 'owner invests' column. Dividends from the shares, "
-              "interim sales, shielding or a loss would break that tie, and a loss is treated differently "
-              "for a person than for a company.")
+              "interim sales or shielding would break that tie. A loss need not, if the account is closed at "
+              "that sale; while an ASK stays open, a loss is only recognised when it is closed.")
 
 NOT_PRICED = [
     "separating savings from the bakery can reduce their direct exposure to its creditors, subject to lawful "
