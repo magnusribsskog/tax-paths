@@ -1,0 +1,382 @@
+364 sections read; 149 dated boundaries (70 strong) on 82 days
+
+2000-07-01
+    § 10-31   weak   commencement  [16 juni 2000 nr. 40] Skatteplikt for gevinst og fradragsrett for tap
+              «ikr. 1 juli 2000 iflg. res.»
+2000-08-25
+    § 6-30    strong application?  [24 mars 2000 nr. 16] Hva minstefradraget omfatter
+              «ikr. 1 jan 2001 iflg. res. 25 aug 2000»
+2000-09-05
+    § 10-12   strong application   [15 des 2000 nr. 95] Fradrag for skjerming
+              «med virkning f o m 5 sep 2000»
+2000-12-21
+    § 6-46    weak   application?  [21 des 2000 nr. 107] 
+              «ikr. 1 jan 2001 iflg. res. 21 des 2000»
+    § 6-47    weak   application?  [21 des 2000 nr. 107] Trygdedes tilskudd m.v. til forsikrings- og pensjonsordninge
+              «ikr. 1 jan 2001 iflg. res. 21 des 2000»
+2001-06-15
+    § 21-2    weak   commencement  [15 juni 2001 nr. 46] Overgangsbestemmelser
+              «opphevet (4), ikr. 15 juni 2001, annet ledd, a, nr. 1 f o m inntektsåret 2001»
+2001-07-01
+    § 2-30    weak   commencement  [15 juni 2001 nr. 93] Fritak for skatteplikt for visse personer og institusjoner
+              «ikr. 1 juli 2001 iflg. res.»
+2001-10-11
+    § 12-2    strong application   [21 des 2001 nr. 112] 
+              «med virkning f o m 11 okt 2001»
+    § 5-40    strong application   [21 des 2001 nr. 112] Pensjon mv.
+              «med virkning f o m 11 okt 2001»
+2001-12-21
+    § 16-50   weak   commencement  [21 des 2001 nr. 113] 
+              «ikr. 21 des 2001 med virkning f o m inntektsåret 2002), tidligere § 16-40, opphevet ved lov»
+2002-06-21
+    § 11-22   weak   commencement  [21 juni 2002 nr. 32] Skattefritak ved realisasjon som ledd i rasjonalisering av v
+              «ikr. 21 juni 2002 iflg. res.»
+2003-04-01
+    § 2-30    weak   commencement  [7 juni 2002 nr. 17] Fritak for skatteplikt for visse personer og institusjoner
+              «ikr. 1 apr 2003 iflg. vedtak»
+2003-07-01
+    § 9-2     weak   commencement  [20 juni 2003 nr. 45] Hva realisasjon omfatter
+              «ikr. 1 juli 2003 iflg. res.»
+2003-09-01
+    § 12-2    weak   commencement  [4 juli 2003 nr. 80] 
+              «ikr. 1 sep 2003»
+    § 5-42    weak   commencement  [4 juli 2003 nr. 80] 
+              «ikr. 1 sep 2003»
+2003-10-01
+    § 5-43    weak   commencement  [15 juni 2001 nr. 37] Skattefrie pensjoner, understøttelser og trygdeytelser mv.
+              «ikr. 1 okt 2003 iflg. res.»
+    § 6-32    weak   commencement  [15 juni 2001 nr. 37] Beregning av minstefradrag
+              «ikr. 1 okt 2003 iflg. res.»
+2003-10-15
+    § 2-30    strong application   [12 des 2003 nr. 107] Fritak for skatteplikt for visse personer og institusjoner
+              «ikr. 20 feb 2004, med virkning fra 15 okt 2003 iflg. res.»
+2003-12-01
+    § 6-46    weak   commencement  [7 juni 2002 nr. 17] 
+              «ikr. 1 des 2003 iflg. vedtak»
+2004-02-20
+    § 2-30    strong commencement  [12 des 2003 nr. 107] Fritak for skatteplikt for visse personer og institusjoner
+              «ikr. 20 feb 2004, med virkning fra 15 okt 2003 iflg. res.»
+2004-03-01
+    § 11-20   weak   commencement  [5 sep 2003 nr. 91] Skattefri omdanning av virksomhet
+              «ikr. 1 mars 2004 iflg. res.»
+    § 12-10   weak   commencement  [5 sep 2003 nr. 91] Vilkår for beregning av personinntekt
+              «ikr. 1 mars 2004 iflg. res.»
+    § 5-2     weak   commencement  [5 sep 2003 nr. 91] Uttak
+              «ikr. 1 mars 2004 iflg. res.»
+2004-03-26
+    § 10-34   strong application   [10 des 2004 nr. 77] Omfordeling av aksjers kostpris og ubenyttet skjerming
+              «f o m inntektsåret 2004, opphevelsen av annet ledd sjette og syvende punktum med virkning for realisasjoner som skjer fra og med 26 mars 2004, se endringsloven »
+    § 2-35    strong application   [17 juni 2005 nr. 74] Begrensning av skatteplikt etter denne lov ved skatteplikt e
+              «ikr. 17 juni 2005 med virkning for utbytter som innvinnes fra inntektsåret 2004 og for gevinster og tap som realiseres fra og med 26 mars 2004»
+    § 2-38    strong application   [10 des 2004 nr. 77] Skattefritak for visse selskaper mv. for inntekt på aksjer o
+              «ikr. 10 des 2004 med virkning f o m inntektsåret 2004, og gevinster og tap som realiseres fra og med 26 mars 2004, se endringsloven del XIX for overgangsregler)»
+    § 8-15    strong application   [10 des 2004 nr. 77] Fastsettelse av skattepliktig inntekt for selskap innenfor o
+              «f o m inntektsåret 2004, gevinster og tap som realiseres fra og med 26 mars 2004, tredje ledd syvende til tiende punktum fra 6 okt 2004, se endringsloven del XI»
+2004-04-01
+    § 5-43    weak   commencement  [20 juni 2003 nr. 40] Skattefrie pensjoner, understøttelser og trygdeytelser mv.
+              «ikr. 1 apr 2004 iflg. res.»
+2004-10-06
+    § 11-7    strong application   [10 des 2004 nr. 77] Rett og plikt til skattemessig kontinuitet
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004»
+    § 11-8    strong application   [10 des 2004 nr. 77] Fordeling ved skattefri fisjon
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004»
+    § 14-90   strong application   [10 des 2004 nr. 77] 
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004), endret ved lov»
+    § 8-15    strong application   [10 des 2004 nr. 77] Fastsettelse av skattepliktig inntekt for selskap innenfor o
+              «f o m inntektsåret 2004, gevinster og tap som realiseres fra og med 26 mars 2004, tredje ledd syvende til tiende punktum fra 6 okt 2004, se endringsloven del XI»
+2004-12-10
+    § 11-7    weak   commencement  [10 des 2004 nr. 77] Rett og plikt til skattemessig kontinuitet
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004»
+    § 11-8    weak   commencement  [10 des 2004 nr. 77] Fordeling ved skattefri fisjon
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004»
+    § 14-90   weak   commencement  [10 des 2004 nr. 77] 
+              «ikr. 10 des 2004 med virkning f o m 6 okt 2004), endret ved lov»
+    § 2-38    weak   commencement  [10 des 2004 nr. 77] Skattefritak for visse selskaper mv. for inntekt på aksjer o
+              «ikr. 10 des 2004 med virkning f o m inntektsåret 2004, og gevinster og tap som realiseres fra og med 26 mars 2004, se endringsloven del XIX for overgangsregler)»
+2004-12-26
+    § 5-2     strong application?  [17 juni 2005 nr. 74] Uttak
+              «ikr. 17 juni 2005 med virkning for uttak foretatt i perioden 26 des 2004 til 31 des 2005»
+2005-06-17
+    § 2-35    weak   commencement  [17 juni 2005 nr. 74] Begrensning av skatteplikt etter denne lov ved skatteplikt e
+              «ikr. 17 juni 2005 med virkning for utbytter som innvinnes fra inntektsåret 2004 og for gevinster og tap som realiseres fra og med 26 mars 2004»
+    § 5-2     weak   commencement  [17 juni 2005 nr. 74] Uttak
+              «ikr. 17 juni 2005 med virkning for uttak foretatt i perioden 26 des 2004 til 31 des 2005»
+2005-07-01
+    § 14-1    weak   commencement  [15 des 2006 nr. 81] Inntektsperioder
+              «ikr. 1 juli 2005»
+    § 8-11    weak   application   [17 juni 2005 nr. 74] Krav til eiendeler i selskapet
+              «f o m inntektsåret 2005, kravene til EØS-registrering må være oppfylt fra og med 1 juli 2005»
+2005-10-08
+    § 5-2     strong commencement  [9 des 2005 nr. 116] Uttak
+              «ikr. 8 okt 2005 til 31 des 2005 for nytt fjerde ledd»
+2005-12-31
+    § 5-2     strong application?  [17 juni 2005 nr. 74] Uttak
+              «ikr. 17 juni 2005 med virkning for uttak foretatt i perioden 26 des 2004 til 31 des 2005»
+    § 5-2     strong application?  [9 des 2005 nr. 116] Uttak
+              «ikr. 8 okt 2005 til 31 des 2005 for nytt fjerde ledd»
+2006-05-12
+    § 10-41   strong commencement  [16 juni 2006 nr. 29] Fastsettelse av alminnelig inntekt
+              «ikr. 12 mai 2006»
+2006-06-13
+    § 2-3     strong application   [15 des 2006 nr. 81] Person som ikke er bosatt og selskap m.v. som ikke er hjemme
+              «f o m inntektsåret 2006, tredje og fjerde ledd opphevet, nytt tredje ledd, som siden ble fjerde ledd, tilføyd med virkning fra 13 juni 2006 t o m inntektsåret 2»
+2006-07-01
+    § 5-15    weak   commencement  [15 juni 2007 nr. 23] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2006 for første ledd bokstav e nr. 1 første strekpunkt»
+    § 5-15    weak   commencement  [16 juni 2006 nr. 29] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2006»
+    § 5-30    weak   commencement  [10 juni 2005 nr. 44] Fordel vunnet ved virksomhet
+              «ikr. 1 juli 2006 iflg. res.»
+    § 6-40    weak   commencement  [10 juni 2005 nr. 44] Gjeldsrenter
+              «ikr. 1 juli 2006 iflg. res.»
+2007-03-16
+    § 6-46    weak   commencement  [16 mars 2007 nr. 11] 
+              «ikr. 16 mars 2007 iflg. res.»
+2007-10-04
+    § 10-71   strong application   [14 des 2007 nr. 107] Skatteplikt for gevinst på eiendeler mv. ved utflytting av s
+              «f o m inntektsåret 2007 for selskaper som opphører å være skattemessig hjemmehørende i riket etter skatteloven § 2-2 eller skatteavtale med annen stat etter 4 o»
+    § 14-26   strong application   [14 des 2007 nr. 107] 
+              «f o m inntektsåret 2007 for selskaper som opphører å være skattemessig hjemmehørende i riket etter skatteloven § 2-2 eller skatteavtale med annen stat etter 4 o»
+2007-10-05
+    § 8-14    strong application   [27 juni 2008 nr. 60] Inntreden i ordningen
+              «f o m inntektsåret 2007 for fjerde ledd, likevel slik at inntektsoppgjør skal gjennomføres ved realisasjon av part f o m 5 okt 2007, f o m inntektsåret 2008 for»
+2007-11-01
+    § 9-11    weak   commencement  [29 juni 2007 nr. 74] Lån av verdipapirer
+              «ikr. 1 nov 2007 iflg. vedtak»
+2007-12-31
+    § 5-12    strong application   [14 des 2007 nr. 107] Naturalytelse
+              «f o m inntektsåret 2008, men likevel slik at det frem til utgangen av inntektsåret 2010 bare skal fastsettes fordel etter syvende ledd for skattytere som sendes»
+2008-10-06
+    § 9-14    strong application   [12 des 2008 nr. 99] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «f o m inntektsåret 2008 for uttak fra norsk beskatningsområde etter 6 okt 2008), endret ved lover»
+2008-10-07
+    § 10-41   strong commencement  [12 des 2008 nr. 99] Fastsettelse av alminnelig inntekt
+              «ikr. 7 okt 2008»
+    § 2-38    strong commencement  [12 des 2008 nr. 99] Skattefritak for visse selskaper mv. for inntekt på aksjer o
+              «ikr. 7 okt 2008 for nytt sjette ledd»
+2009-08-19
+    § 16-40   strong commencement  [27 feb 2009 nr. 9] Skattefradrag for kostnader til forskning og utvikling (FoU-
+              «ikr. 19 aug 2009 iflg. vedtak»
+2009-10-13
+    § 2-35    strong application   [11 des 2009 nr. 123] Begrensning av skatteplikt etter denne lov ved skatteplikt e
+              «med virkning fra 13 okt 2009»
+2010-03-01
+    § 12-2    weak   commencement  [19 des 2008 nr. 106] 
+              «ikr. 1 mars 2010 iflg. res.»
+    § 17-1    weak   commencement  [19 des 2008 nr. 106] Begrensning ved lav alminnelig inntekt
+              «ikr. 1 mars 2010 iflg. res.»
+    § 5-42    weak   commencement  [19 des 2008 nr. 106] 
+              «ikr. 1 mars 2010 iflg. res.»
+    § 5-43    weak   commencement  [19 des 2008 nr. 106] Skattefrie pensjoner, understøttelser og trygdeytelser mv.
+              «ikr. 1 mars 2010 iflg. res.»
+    § 6-32    weak   commencement  [19 des 2008 nr. 106] Beregning av minstefradrag
+              «ikr. 1 mars 2010 iflg. res.»
+    § 6-81    weak   commencement  [19 des 2008 nr. 106] 
+              «ikr. 1 mars 2010 iflg. res.»
+2010-06-11
+    § 2-38    strong commencement  [10 des 2010 nr. 67] Skattefritak for visse selskaper mv. for inntekt på aksjer o
+              «ikr. 11 juni 2010 for ny f, nå g, med virkning for eierandeler i boligselskap som realiseres»
+2011-05-13
+    § 10-36   strong commencement  [24 juni 2011 nr. 23] Først inn, først ut-prinsippet (FIFU)
+              «ikr. 13 mai 2011»
+    § 2-38    strong application   [24 juni 2011 nr. 23] Skattefritak for visse selskaper mv. for inntekt på aksjer o
+              «f o m 13 mai 2011 for nye e og f med virkning for gevinster og tap realisert»
+2011-07-01
+    § 16-40   weak   commencement  [24 juni 2011 nr. 23] Skattefradrag for kostnader til forskning og utvikling (FoU-
+              «ikr. 1 juli 2011»
+2011-10-06
+    § 6-2     strong application   [9 des 2011 nr. 52] Tap
+              «f o m 6 okt 2011»
+2012-05-15
+    § 9-14    strong application   [13 des 2013 nr. 117] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 13 des 2013, (9) med virkning for uttak f o m 15 mai 2012»
+    § 9-14    strong application   [21 juni 2013 nr. 69] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 21 juni 2013, (2) med virkning for uttak f o m 22 juni 2012, (9) med virkning for uttak f o m 15 mai 2012»
+    § 9-14    strong application   [22 juni 2012 nr. 40] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 22 juni 2012 for (4), (5), (6), (7), (9), (10), (11) og (12) med virkning for uttak f o m 15 mai 2012, ikr. 22 juni 2012 for (2) og (3»
+2012-06-22
+    § 14-60   strong application   [21 juni 2013 nr. 69] 
+              «ikr. 21 juni 2013 med virkning for uttak fra norsk beskatningsområde fra og med 22 juni 2012). 🔗»
+    § 9-14    strong application   [21 juni 2013 nr. 69] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 21 juni 2013, (2) med virkning for uttak f o m 22 juni 2012, (9) med virkning for uttak f o m 15 mai 2012»
+    § 9-14    weak   commencement  [22 juni 2012 nr. 40] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 22 juni 2012 for (4), (5), (6), (7), (9), (10), (11) og (12) med virkning for uttak f o m 15 mai 2012, ikr. 22 juni 2012 for (2) og (3»
+2012-10-08
+    § 10-36   strong commencement  [7 des 2012 nr. 76] Først inn, først ut-prinsippet (FIFU)
+              «ikr. 8 okt 2012»
+    § 9-2     strong commencement  [7 des 2012 nr. 76] Hva realisasjon omfatter
+              «ikr. 8 okt 2012»
+2013-06-21
+    § 14-60   weak   commencement  [21 juni 2013 nr. 69] 
+              «ikr. 21 juni 2013 med virkning for uttak fra norsk beskatningsområde fra og med 22 juni 2012). 🔗»
+    § 9-14    weak   commencement  [21 juni 2013 nr. 69] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 21 juni 2013, (2) med virkning for uttak f o m 22 juni 2012, (9) med virkning for uttak f o m 15 mai 2012»
+2013-07-01
+    § 10-34   weak   commencement  [26 apr 2013 nr. 16] Omfordeling av aksjers kostpris og ubenyttet skjerming
+              «ikr. 1 juli 2013 iflg. res.»
+    § 5-15    weak   commencement  [26 apr 2013 nr. 16] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2013 iflg. res.»
+2013-12-13
+    § 9-14    weak   commencement  [13 des 2013 nr. 117] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «ikr. 13 des 2013, (9) med virkning for uttak f o m 15 mai 2012»
+2014-03-31
+    § 17-1    strong application?  [13 des 2013 nr. 117] Begrensning ved lav alminnelig inntekt
+              «f o m inntektsåret 2014 for enslig mor og far som får innvilget overgangsstønad etter ftrl § 15-6 tidligst fra 1 apr 2014. For enslig forsørger som mottar overg»
+    § 6-32    strong application?  [13 des 2013 nr. 117] Beregning av minstefradrag
+              «f o m inntektsåret 2014 for enslig mor og far som får innvilget overgangsstønad etter ftrl § 15-6 tidligst fra 1 apr 2014. For enslig forsørger som mottar overg»
+2014-04-01
+    § 17-1    weak   application   [13 des 2013 nr. 117] Begrensning ved lav alminnelig inntekt
+              «f o m inntektsåret 2014 for enslig mor og far som får innvilget overgangsstønad etter ftrl § 15-6 tidligst fra 1 apr 2014. For enslig forsørger som mottar overg»
+    § 6-32    weak   application   [13 des 2013 nr. 117] Beregning av minstefradrag
+              «f o m inntektsåret 2014 for enslig mor og far som får innvilget overgangsstønad etter ftrl § 15-6 tidligst fra 1 apr 2014. For enslig forsørger som mottar overg»
+2014-06-01
+    § 2-31    weak   commencement  [28 mars 2014 nr. 9] Fritak for skatteplikt for visse anlegg, innretninger og vir
+              «ikr. 1 juni 2014 iflg. res.»
+    § 9-13    weak   commencement  [28 mars 2014 nr. 9] Skattefritak ved realisasjon av alminnelig gårdsbruk eller s
+              «ikr. 1 juni 2014 iflg. res.»
+2014-06-19
+    § 9-14    strong application   [19 des 2014 nr. 80] Skatteplikt for gevinst på eiendeler mv. som tas ut av norsk
+              «f o m inntektsåret 2014, (3) a til c med virkning for uttak f o m 19 juni 2014»
+2014-07-01
+    § 14-42   weak   commencement  [19 des 2014 nr. 80] Grunnlag for avskrivning og inntektsføring av negativ saldo
+              «ikr. 1 juli 2014»
+    § 14-44   weak   commencement  [19 des 2014 nr. 80] Gevinst og tap ved realisasjon m.v. av driftsmiddel som sald
+              «ikr. 1 juli 2014»
+    § 5-15    weak   commencement  [20 jan 2012 nr. 6] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2014 iflg. res.»
+    § 5-15    weak   commencement  [20 juni 2014 nr. 49] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2014 iflg. res.»
+    § 5-31    weak   commencement  [19 des 2014 nr. 80] 
+              «ikr. 1 juli 2014»
+2015-10-07
+    § 10-11   strong commencement  [18 des 2015 nr. 115] Skatteplikt for utbytte
+              «ikr. 7 okt 2015»
+2016-05-11
+    § 10-11   strong application   [17 juni 2016 nr. 40] Skatteplikt for utbytte
+              «med virkning fra 11 mai 2016»
+    § 10-42   strong application   [17 juni 2016 nr. 40] Tillegg i alminnelig inntekt ved utdeling
+              «med virkning fra 11 mai 2016 for nytt (11»
+2016-09-09
+    § 14-45   strong commencement  [19 juni 2015 nr. 52] Gevinst- og tapskonto
+              «ikr. 9 sep 2016 med virkning fra inntektsåret 2015, iflg. res.»
+    § 14-51   strong commencement  [17 juni 2016 nr. 40] 
+              «ikr. 9 sep 2016 med virkning fra inntektsåret 2015, iflg. res.»
+    § 14-51   strong commencement  [19 juni 2015 nr. 52] 
+              «ikr. 9 sep 2016 med virkning fra inntektsåret 2015, iflg. res.»
+    § 14-52   strong commencement  [19 juni 2015 nr. 52] 
+              «ikr. 9 sep 2016 iflg. res.»
+    § 14-53   strong commencement  [19 juni 2015 nr. 52] 
+              «ikr. 9 sep 2016 iflg. res.»
+2016-10-21
+    § 14-71   strong commencement  [19 juni 2015 nr. 52] Betinget skattefritak ved makeskifte med offentlig myndighet
+              «ikr. 21 okt 2016 med virkning f o m inntektsåret 2015 iflg. res.»
+2017-07-01
+    § 5-15    weak   commencement  [12 aug 2016 nr. 77] Skattefri arbeidsinntekt
+              «ikr. 1 juli 2017 iflg. res.»
+    § 6-53    weak   application   [21 juni 2017 nr. 78] Aksjeinnskudd i oppstartsselskap
+              «med virkning fra 1 juli 2017), endret ved lover»
+2017-09-01
+    § 10-21   weak   commencement  [20 des 2016 nr. 111] Skattlegging av aksjesparekonto og kontohaver
+              «ikr. 1 sep 2017 iflg. res.»
+2017-10-12
+    § 10-32   strong application   [19 des 2017 nr. 121] Beregning av gevinst og tap
+              «med virkning fra 12 okt 2017). 🔗»
+2017-11-01
+    § 5-20    weak   commencement  [21 juni 2017 nr. 78] Fordel vunnet ved kapital
+              «ikr. 1 nov 2017 iflg. res.»
+    § 6-47    weak   commencement  [21 juni 2017 nr. 78] Trygdedes tilskudd m.v. til forsikrings- og pensjonsordninge
+              «ikr. 1 nov 2017 iflg. res.»
+2018-01-26
+    § 14-43   strong commencement  [19 des 2017 nr. 129] Avskrivningssatser
+              «ikr. 26 jan 2018 med virkning f o m inntektsåret 2017 iflg. res.»
+    § 8-11    strong commencement  [20 des 2016 nr. 111] Krav til eiendeler i selskapet
+              «ikr. 26 jan 2018 med virkning f o m inntektsåret 2017 iflg. res.»
+    § 8-13    strong commencement  [20 des 2016 nr. 111] Krav til virksomhet i selskap innenfor ordningen
+              «ikr. 26 jan 2018 med virkning f o m inntektsåret 2017 iflg. res.»
+2018-03-01
+    § 5-15    weak   commencement  [18 des 2015 nr. 124] Skattefri arbeidsinntekt
+              «ikr. 1 mars 2018 iflg. res.»
+2020-07-20
+    § 14-43   strong commencement  [23 juni 2020 nr. 103] Avskrivningssatser
+              «i kraft 20 juli 2020 iflg. forskrift»
+2020-10-01
+    § 16-1    weak   commencement  [23 juni 2020 nr. 103] Skattefradrag for pensjonsinntekt
+              «ikr. 1 okt 2020»
+2021-06-01
+    § 15-3    weak   commencement  [7 mai 2021 nr. 34] Kommunale og fylkeskommunale skattevedtak
+              «ikr. 1 juni 2021 iflg. res.»
+2021-07-01
+    § 10-80   weak   commencement  [18 juni 2021 nr. 113] Kildeskatt på renter
+              «ikr. 1 juli 2021, se endringsloven del V etter endringen for overgangsregler), endret ved lov»
+    § 10-81   weak   commencement  [18 juni 2021 nr. 113] 
+              «ikr. 1 juli 2021, se endringsloven del V etter endringen for overgangsregler), endret ved lov»
+    § 10-82   weak   commencement  [21 des 2020 nr. 164] Nærstående selskap eller innretning
+              «ikr. 1 juli 2021, se endringsloven del V som endret ved lov»
+    § 10-90   weak   commencement  [18 juni 2021 nr. 113] 
+              «ikr. 1 juli 2021, tidligere § 10-80, se endringsloven del V for overgangsregler). 🔗»
+    § 2-3     weak   commencement  [21 des 2020 nr. 164] Person som ikke er bosatt og selskap m.v. som ikke er hjemme
+              «ikr. 1 juli 2021, se endringsloven del V for overgangsregler»
+    § 5-20    weak   commencement  [21 des 2020 nr. 164] Fordel vunnet ved kapital
+              «ikr. 1 juli 2021, se endringsloven del V for overgangsregler). 🔗»
+2021-10-12
+    § 5-14    strong application   [22 des 2021 nr. 152] Særlig om opsjoner og aksjer ervervet ved opsjoner i arbeids
+              «med virkning fra 12 okt 2021»
+2022-10-06
+    § 10-11   strong application   [20 des 2022 nr. 105] Skatteplikt for utbytte
+              «med virkning fra 6 okt 2022»
+    § 10-21   strong application   [20 des 2022 nr. 105] Skattlegging av aksjesparekonto og kontohaver
+              «med virkning fra 6 okt 2022). 🔗»
+    § 10-31   strong application   [20 des 2022 nr. 105] Skatteplikt for gevinst og fradragsrett for tap
+              «med virkning fra 6 okt 2022»
+    § 10-42   strong application   [20 des 2022 nr. 105] Tillegg i alminnelig inntekt ved utdeling
+              «med virkning fra 6 okt 2022»
+    § 10-44   strong application   [20 des 2022 nr. 105] Gevinst og tap ved realisasjon av andel
+              «med virkning fra 6 okt 2022»
+2022-11-29
+    § 10-70   strong application   [20 des 2022 nr. 105] Skatteplikt for gevinst på aksjer og andeler mv. ved utflytt
+              «med virkning for overføringer og utflyttinger som skjer 29. november 2022 eller senere, se endringslovens del X for overgangsregler»
+2023-03-01
+    § 6-80    weak   commencement  [20 des 2022 nr. 105] 
+              «i kraft 1 mars 2023). 🔗»
+2023-10-01
+    § 2-1     weak   commencement  [16 juni 2023 nr. 34] Person bosatt i riket
+              «i kraft 1 okt 2023 iflg. res.»
+2023-11-24
+    § 19-5    strong commencement  [16 juni 2023 nr. 44] Brutto inntekt og skatteavregningspriser
+              «i kraft 24 nov 2023 iflg. res.»
+2023-12-03
+    § 10-70   strong application   [20 des 2023 nr. 98] Skatteplikt for gevinst på aksjer og andeler mv. ved utflytt
+              «med virkning fra 3 des 2023»
+2023-12-20
+    § 19-5    weak   commencement  [20 des 2023 nr. 102] Brutto inntekt og skatteavregningspriser
+              «i kraft 20 des 2023 iflg. res.»
+2024-03-20
+    § 10-70   strong application   [20 des 2024 nr. 86] Skatteplikt for gevinst på aksjer og andeler mv. ved utflytt
+              «med virkning for utflyttinger og overføringer som skjer 20. mars 2024 eller senere»
+    § 2-35    strong application   [20 des 2024 nr. 86] Begrensning av skatteplikt etter denne lov ved skatteplikt e
+              «med virkning for utflyttinger og overføringer som skjer 20. mars 2024 eller senere). 🔗»
+2024-10-07
+    § 10-70   strong application   [20 des 2024 nr. 86] Skatteplikt for gevinst på aksjer og andeler mv. ved utflytt
+              «med virkning for utflyttinger og overføringer som skjer 7. oktober 2024 eller senere»
+2025-07-01
+    § 2-30    weak   commencement  [20 juni 2025 nr. 58] Fritak for skatteplikt for visse personer og institusjoner
+              «i kraft 1 juli 2025). 🔗»
+2025-10-01
+    § 3-1     weak   commencement  [20 juni 2025 nr. 56] Personlig skattyter og dødsbo
+              «i kraft 1 okt 2025). 🔗»
+    § 3-5     weak   commencement  [20 juni 2025 nr. 56] Særregler for medlemmer av Stortinget og regjeringen mv.
+              «i kraft 1 okt 2025). 🔗»
+    § 5-15    weak   commencement  [20 juni 2025 nr. 56] Skattefri arbeidsinntekt
+              «i kraft 1 okt 2025»
+    § 5-16    weak   commencement  [20 juni 2025 nr. 56] Fri bolig for medlemmer av Stortinget og regjeringen mv.
+              «i kraft 1 okt 2025). 🔗»
+2025-10-15
+    § 11-2    strong application   [22 des 2025 nr. 119] Skattefri fusjon av aksjeselskaper og allmennaksjeselskaper 
+              «med virkning fra 15 okt 2025). 🔗»
+2026-07-01
+    § 12-2    weak   commencement  [23 juni 2026 nr. 66] 
+              «i kraft 1 juli 2026). 🔗»
+    § 5-42    weak   commencement  [23 juni 2026 nr. 66] 
+              «i kraft 1 juli 2026). 🔗»
+    § 6-32    weak   commencement  [23 juni 2026 nr. 66] Beregning av minstefradrag
+              «i kraft 1 juli 2026). 🔗»
