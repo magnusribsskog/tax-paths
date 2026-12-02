@@ -39,7 +39,7 @@ class Search(unittest.TestCase):
 
     def test_rediscovers_the_fourth_bracket_break(self):
         best = next(m for m in self.paths if m["status"] == engine.SUPPORTED)
-        self.assertEqual(best["salary"], 980000)     # threshold 980 100, on a 10 000 kr grid
+        self.assertEqual(best["salary"], 980100)     # the 2026 step-4 threshold, found as a kink
 
     def test_false_facts_never_reach_a_path(self):
         for m in self.paths:

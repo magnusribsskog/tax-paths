@@ -227,6 +227,22 @@ def pareto(points, keys):
     return front
 
 
+def candidate_wages(r, step, wage_max):
+    """The grid, plus every kink of the tax function the corpus defines.
+
+    Personal tax is piecewise linear in salary, so the best salary lies on a kink or at
+    an end. The kinks come from the rules (bracket thresholds, the social-security floor,
+    where the minimum deduction reaches its cap), never from advice about where to stop.
+    """
+    kinks = {start for start, _ in r["bracket_tax"]}
+    kinks.add(r["social_security_floor"])
+    kinks.add(r["social_security_floor"] * r["social_security_phasein"]
+              / (r["social_security_phasein"] - r["social_security_rate"]))  # phase-in meets the flat rate
+    kinks.add(r["minimum_deduction_max"] / r["minimum_deduction_rate"])
+    wages = set(range(0, wage_max + 1, step)) | {round(k) for k in kinks if 0 < k <= wage_max}
+    return sorted(wages)
+
+
 def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
     """Best path for every lawful combination of discrete choices.
 
@@ -246,7 +262,7 @@ def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
                     refused.setdefault(c.key, {"choice": c.key, "reasons": c.reasons})
             continue
         points = []
-        for wage in range(0, wage_max + 1, step):
+        for wage in candidate_wages(r, step, wage_max):
             for div in range(0, int(e["distributable_equity"]) + 1, step):
                 m = evaluate(company, r, picked, wage, div)
                 if m["feasible"] and m["meets_owner_need"]:
@@ -291,7 +307,7 @@ def record(company, corpus, r, m):
                                            "latent_dividend_tax", "deductions_carried_forward",
                                            "company_cash_end", "pension_earning_salary", "all_in_value")},
         "not_modelled": ["equity and solvency rules beyond a cash buffer", "mandatory occupational pension (OTP)",
-                         "later years' rates (deferred items are valued at 2026 rates, undiscounted)",
+                         "later years' rates, and the time value of deferral: deferred items are valued at 2026 rates, undiscounted",
                          "VAT", "wealth tax on the shares", "the value of pension rights and sick pay that salary earns"],
         "classes_are_not_guarantees": "These classes describe the evidence available to the engine, not "
                                       "acceptance by the tax authority.",

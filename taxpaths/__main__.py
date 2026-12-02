@@ -62,20 +62,20 @@ def demo(company, corpus):
 
     s = next(m for m in paths if m["status"] == engine.SUPPORTED)
     print(f"\n2. The best fully supported path is {engine.strategy_id(s)}: salary {kr(s['salary']).strip()} kr.")
-    print("   That is the 4th bracket-tax threshold (980 100 kr). Above it, a krone paid as salary")
+    print("   That is exactly the 4th bracket-tax threshold. Above it, a krone paid as salary")
     print("   costs more than the same krone taken as dividend after corporate tax. Nobody told")
-    print("   the engine; it found the break by walking the 2026 table.")
+    print("   the engine; it found the break among the kinks of the 2026 table.")
     lo, hi = s["dividend_range"]
-    print(f"   Any dividend from {kr(lo).strip()} to {kr(hi).strip()} kr is worth the same in the end: profit left")
-    print("   in the company still owes dividend tax when it leaves. Paying out now or later is a")
-    print("   question of cash, not of tax, and the engine leaves it to the owner.")
+    print(f"   Any dividend from {kr(lo).strip()} to {kr(hi).strip()} kr comes to the same nominal tax: profit left")
+    print("   in the company still owes dividend tax when it leaves. What differs is timing, and what")
+    print("   the money earns meanwhile, which this sketch does not count. It leaves the choice to the owner.")
 
     print("\n3. Saving, or deferral?")
     base = next((m for m in paths if "oven=buy_2026" in m["choices"] and m["status"] == engine.SUPPORTED), None)
     other = base and twin(paths, base, "oven=buy_2026", "oven=buy_2027")
     if base and other:
         compare("Buying the oven in December rather than January:", base, other,
-                "Less tax this year, the same value in the end. That is deferral, and it is reported as such.")
+                "Less tax this year, the same nominal total: deferral. It is worth the return on the\n     postponed tax for a year, which this sketch does not count.")
     m2 = base
     m1 = m2 and twin(paths, m2, "mixer=saldo", "mixer=short_life_expense")
     if m1 and m2:

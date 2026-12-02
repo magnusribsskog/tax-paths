@@ -20,8 +20,8 @@ python3 -B -m unittest discover -s tests -t .
 
 - **`rules/no-2026.json`** is the corpus. Each value carries its source and a status: *published*, or *assumed* where the official figure is not yet set or not confirmed for 2026. Each rule names the values it uses, the facts it needs and the anti-avoidance condition to check.
 - **`examples/fjellbakst.json`** is the company. Every fact is *established*, *projected*, *unknown* or *false*.
-- **The engine** forms every combination of discrete choices: how and when to take each asset, each family hire. A choice that needs a false fact is refused. One that needs a projected or unknown fact is *conditional*. One that rests on a judgement is *interpretive*. For each remaining combination it searches the owner's salary and dividend in 10 000 kr steps, keeps the paths that leave the owner the cash they need, and reports the best.
-- **Value** is the owner's after-tax cash, plus profit left in the company *net of the dividend tax it still owes*, plus deductions carried forward, all at 2026 rates and undiscounted. That is how it tells deferral from saving.
+- **The engine** forms every combination of discrete choices: how and when to take each asset, each family hire. A choice that needs a false fact is refused. One that needs a projected or unknown fact is *conditional*. One that rests on a judgement is *interpretive*. For each remaining combination it searches the owner's salary (a 10 000 kr grid plus every kink of the tax function the corpus defines) and dividend, keeps the paths that leave the owner the cash they need, and reports the best.
+- **Value** is the owner's after-tax cash, plus profit left in the company *net of the dividend tax it still owes*, plus deductions carried forward, all at 2026 rates and undiscounted. That is how it tells deferral from saving. It does not yet count what deferral is worth over time.
 - **The frontier** is the paths nothing beats on both value and certainty.
 
 ## Limits
