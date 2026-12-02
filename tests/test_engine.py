@@ -157,6 +157,39 @@ class SophiesCases(unittest.TestCase):
         self.assertEqual(best["dividend"], round(30000 * 0.036))
 
 
+class Holding(unittest.TestCase):
+    def run_(self, g, n, setup=0, annual=0, group="projected"):
+        c = json.loads(json.dumps(COMPANY))
+        c["facts"]["holding_owns_more_than_nine_tenths_at_year_end"] = group
+        from taxpaths import horizon
+        return horizon.compare(c, CORPUS, 400000, g, n, setup, annual)
+
+    def test_without_returns_or_costs_all_three_tie(self):
+        x = self.run_(0.0, 10)
+        self.assertEqual(x["personal"], x["inside"])
+        self.assertEqual(x["holding"], x["inside"])
+
+    def test_holding_advantage_over_owner_is_tax_on_owner_gain(self):
+        x = self.run_(0.06, 20)
+        growth = 1.06 ** 20
+        owner_gain = 400000 * (1 - 0.3784) * (growth - 1)
+        self.assertAlmostEqual(x["holding_vs_personal"], 0.3784 * owner_gain, delta=1)
+
+    def test_holding_never_beats_the_bakery_on_tax(self):
+        for g in (0.0, 0.03, 0.06):
+            self.assertLessEqual(self.run_(g, 20, 10000, 15000)["holding_vs_inside"], 0)
+
+    def test_three_percent_rule_applies_outside_the_group(self):
+        inside = self.run_(0.0, 1, group="projected")["holding"]
+        outside = self.run_(0.0, 1, group="false")["holding"]
+        self.assertAlmostEqual(inside - outside, 0.03 * 400000 * 0.22 * (1 - 0.3784), delta=1)
+
+    def test_break_even_cost_is_where_holding_meets_owner(self):
+        x = self.run_(0.06, 20, 10000, 0)
+        y = self.run_(0.06, 20, 10000, x["break_even_annual_cost"])
+        self.assertLessEqual(abs(y["holding_vs_personal"]), 20)
+
+
 class DemoIsBound(unittest.TestCase):
     def test_demo_refuses_other_files(self):
         import subprocess, sys, tempfile

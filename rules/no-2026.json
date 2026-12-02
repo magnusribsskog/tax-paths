@@ -3,63 +3,208 @@
   "income_year": 2026,
   "note": "A small, hand-curated corpus for the M0 sketch. Each value carries its source and its status. 'published' means read from the cited official page; 'assumed' means the value is not yet published or not confirmed for this year, and every strategy that depends on it inherits that status. Not legal advice; see README.",
   "values": {
-    "corporate_rate":            {"value": 0.22,    "status": "published", "source": "regjeringen.no, Skattesatser 2026 (22.12.2025): skatt på alminnelig inntekt, bedrifter"},
-    "ordinary_income_rate":      {"value": 0.22,    "status": "published", "source": "Skattesatser 2026: skatt på alminnelig inntekt, personer"},
-    "personal_allowance":        {"value": 114540,  "status": "published", "source": "Skattesatser 2026: personfradrag"},
-    "minimum_deduction_rate":    {"value": 0.46,    "status": "published", "source": "Skattesatser 2026: minstefradrag i lønnsinntekt, sats"},
-    "minimum_deduction_max":     {"value": 95700,   "status": "published", "source": "Skattesatser 2026: minstefradrag, øvre grense"},
+    "corporate_rate": {
+      "value": 0.22,
+      "status": "published",
+      "source": "regjeringen.no, Skattesatser 2026 (22.12.2025): skatt på alminnelig inntekt, bedrifter"
+    },
+    "ordinary_income_rate": {
+      "value": 0.22,
+      "status": "published",
+      "source": "Skattesatser 2026: skatt på alminnelig inntekt, personer"
+    },
+    "personal_allowance": {
+      "value": 114540,
+      "status": "published",
+      "source": "Skattesatser 2026: personfradrag"
+    },
+    "minimum_deduction_rate": {
+      "value": 0.46,
+      "status": "published",
+      "source": "Skattesatser 2026: minstefradrag i lønnsinntekt, sats"
+    },
+    "minimum_deduction_max": {
+      "value": 95700,
+      "status": "published",
+      "source": "Skattesatser 2026: minstefradrag, øvre grense"
+    },
     "bracket_tax": {
-      "value": [[226100, 0.017], [318300, 0.040], [725050, 0.137], [980100, 0.168], [1467200, 0.178]],
-      "status": "published", "source": "Skattesatser 2026: trinnskatt, innslagspunkt and sats per trinn"
+      "value": [
+        [
+          226100,
+          0.017
+        ],
+        [
+          318300,
+          0.04
+        ],
+        [
+          725050,
+          0.137
+        ],
+        [
+          980100,
+          0.168
+        ],
+        [
+          1467200,
+          0.178
+        ]
+      ],
+      "status": "published",
+      "source": "Skattesatser 2026: trinnskatt, innslagspunkt and sats per trinn"
     },
-    "social_security_rate":      {"value": 0.076,   "status": "published", "source": "Skattesatser 2026: trygdeavgift, lønnsinntekt"},
-    "social_security_floor":     {"value": 99650,   "status": "published", "source": "Skattesatser 2026: nedre grense for å betale trygdeavgift"},
-    "social_security_phasein":   {"value": 0.25,    "status": "published", "source": "Skattesatser 2026: opptrappingssats"},
-    "employer_contribution_rate":{"value": 0.141,   "status": "published", "source": "Skattesatser 2026: arbeidsgiveravgift, sone I"},
-    "dividend_uplift":           {"value": 1.72,    "status": "published", "source": "Skattesatser 2026: oppjusteringsfaktor for utbytte"},
-    "shielding_rate":            {"value": 0.036,   "status": "assumed",   "source": "Skatteetaten, skjermingsrente for personlige aksjonærer: 3.6 % for income year 2025. The 2026 rate is set after the year ends; 2025's is used as a stand-in."},
-    "direct_expense_limit":      {"value": 30000,   "status": "assumed",   "source": "Skatteetaten, Skatte-ABC D-3: 30 000 kr from income year 2024 (sktl. § 14-40). Not re-confirmed for 2026."},
+    "social_security_rate": {
+      "value": 0.076,
+      "status": "published",
+      "source": "Skattesatser 2026: trygdeavgift, lønnsinntekt"
+    },
+    "social_security_floor": {
+      "value": 99650,
+      "status": "published",
+      "source": "Skattesatser 2026: nedre grense for å betale trygdeavgift"
+    },
+    "social_security_phasein": {
+      "value": 0.25,
+      "status": "published",
+      "source": "Skattesatser 2026: opptrappingssats"
+    },
+    "employer_contribution_rate": {
+      "value": 0.141,
+      "status": "published",
+      "source": "Skattesatser 2026: arbeidsgiveravgift, sone I"
+    },
+    "dividend_uplift": {
+      "value": 1.72,
+      "status": "published",
+      "source": "Skattesatser 2026: oppjusteringsfaktor for utbytte"
+    },
+    "shielding_rate": {
+      "value": 0.036,
+      "status": "assumed",
+      "source": "Skatteetaten, skjermingsrente for personlige aksjonærer: 3.6 % for income year 2025. The 2026 rate is set after the year ends; 2025's is used as a stand-in."
+    },
+    "direct_expense_limit": {
+      "value": 30000,
+      "status": "assumed",
+      "source": "Skatteetaten, Skatte-ABC D-3: 30 000 kr from income year 2024 (sktl. § 14-40). Not re-confirmed for 2026."
+    },
     "depreciation_rates": {
-      "value": {"a": 0.30, "b": 0.20, "c": 0.24, "d": 0.20, "e": 0.14, "f": 0.12, "g": 0.05, "h": 0.04, "i": 0.02, "j": 0.10},
-      "status": "published", "source": "Skattesatser 2026: saldoavskrivning per saldogruppe"
+      "value": {
+        "a": 0.3,
+        "b": 0.2,
+        "c": 0.24,
+        "d": 0.2,
+        "e": 0.14,
+        "f": 0.12,
+        "g": 0.05,
+        "h": 0.04,
+        "i": 0.02,
+        "j": 0.1
+      },
+      "status": "published",
+      "source": "Skattesatser 2026: saldoavskrivning per saldogruppe"
     },
-    "basic_amount_G_average":    {"value": 134419,  "status": "published", "source": "NAV, grunnbeløpet: gjennomsnittlig G for 2026. Used only to report pension-earning income (folketrygd opptjening up to 7.1 × average G)."}
+    "basic_amount_G_average": {
+      "value": 134419,
+      "status": "published",
+      "source": "NAV, grunnbeløpet: gjennomsnittlig G for 2026. Used only to report pension-earning income (folketrygd opptjening up to 7.1 × average G)."
+    },
+    "personal_gain_uplift": {
+      "value": 1.72,
+      "status": "assumed",
+      "source": "Assumed equal to the dividend uplift (Skattesatser 2026 gives 'oppjusteringsfaktor for utbytte mv.'); the provision for personal share gains (sktl. § 10-31) was not read for this sketch."
+    }
   },
   "rules": {
     "salary": {
       "summary": "Salary is deductible for the company, carries employer contribution, and is personal income for the owner (bracket tax, social security) and ordinary income (22 % after minimum deduction and personal allowance).",
-      "uses": ["employer_contribution_rate", "bracket_tax", "social_security_rate", "social_security_floor", "social_security_phasein", "minimum_deduction_rate", "minimum_deduction_max", "personal_allowance", "ordinary_income_rate", "corporate_rate"],
-      "requires_facts": ["owner_works_in_company"],
+      "uses": [
+        "employer_contribution_rate",
+        "bracket_tax",
+        "social_security_rate",
+        "social_security_floor",
+        "social_security_phasein",
+        "minimum_deduction_rate",
+        "minimum_deduction_max",
+        "personal_allowance",
+        "ordinary_income_rate",
+        "corporate_rate"
+      ],
+      "requires_facts": [
+        "owner_works_in_company"
+      ],
       "anti_avoidance": "Salary must be payment for work actually performed. Salary to a related person who does not work is not deductible (and is treated as a distribution)."
     },
     "dividend": {
       "summary": "Dividend is paid from taxed profit. Above the shielding deduction it is taxed at 22 % after multiplying by the uplift factor.",
-      "uses": ["dividend_uplift", "ordinary_income_rate", "shielding_rate"],
+      "uses": [
+        "dividend_uplift",
+        "ordinary_income_rate",
+        "shielding_rate"
+      ],
       "requires_facts": [],
       "anti_avoidance": "Dividend is limited by distributable equity and the company's duty to remain prudently capitalised (aksjeloven § 3-4, § 8-1). The engine keeps a cash buffer but does not check equity rules."
     },
     "retention": {
       "summary": "Profit left in the company is taxed at 22 % now; dividend tax is deferred until it is paid out. Deferral is reported as a latent liability, never as a saving.",
-      "uses": ["corporate_rate", "dividend_uplift", "ordinary_income_rate"],
+      "uses": [
+        "corporate_rate",
+        "dividend_uplift",
+        "ordinary_income_rate"
+      ],
       "requires_facts": []
     },
     "saldo_depreciation": {
       "summary": "A durable business asset costing over the direct-expense limit is depreciated on a declining balance at its group's rate, from the year of acquisition.",
-      "uses": ["depreciation_rates", "direct_expense_limit"],
-      "requires_facts": ["asset_commercially_needed"],
+      "uses": [
+        "depreciation_rates",
+        "direct_expense_limit"
+      ],
+      "requires_facts": [
+        "asset_commercially_needed"
+      ],
       "anti_avoidance": "The asset must be acquired for the business. Buying an asset only for the deduction is not a business acquisition."
     },
     "direct_expense": {
       "summary": "An asset costing less than the direct-expense limit, or with an expected economic life under three years, may be deducted in full in the year of acquisition.",
-      "uses": ["direct_expense_limit"],
-      "requires_facts": ["asset_commercially_needed"],
+      "uses": [
+        "direct_expense_limit"
+      ],
+      "requires_facts": [
+        "asset_commercially_needed"
+      ],
       "interpretive_when": "the short-life route is used: whether a (used) asset's remaining economic life is under three years is a judgement on experience and statistics (Skatte-ABC D-3-2), not a number in the table."
     },
     "family_salary": {
       "summary": "Salary to a family member is deductible only as payment for work they actually perform, at a market rate.",
-      "uses": ["employer_contribution_rate", "personal_allowance"],
-      "requires_facts": ["family_member_performs_work"],
+      "uses": [
+        "employer_contribution_rate",
+        "personal_allowance"
+      ],
+      "requires_facts": [
+        "family_member_performs_work"
+      ],
       "anti_avoidance": "Without real work the payment is a gift or distribution, not salary."
+    },
+    "participation_exemption": {
+      "summary": "A company is exempt from tax on dividends from, and gains on, shares in Norwegian and EØS companies (sktl. § 2-38 (1) a, (2) a). Three percent of exempt dividends is still taxed (§ 2-38 (6) a), except within a group where the parent at the end of the income year owns more than nine-tenths of the shares and a matching share of the votes (§ 2-38 (6) c, § 10-4 (1)). The three-percent rule covers dividends only, not gains.",
+      "quotes": {
+        "2-38 (6) a": "skal tre prosent av utbytte nevnt i annet ledd bokstav a som er fritatt for skatt etter de foregående ledd, likevel anses som skattepliktig inntekt.",
+        "2-38 (6) c": "Bestemmelsene i bokstav a gjelder ikke for utbytte mottatt av selskap mv. som tilhører samme konsern som det utdelende selskap dersom vilkår som fastsatt i § 10-4 første ledd er oppfylt.",
+        "10-4 (1)": "morselskapet må eie mer enn ni tideler av aksjene i datterselskapet samt ha en tilsvarende del av stemmene ... Kravene må være oppfylt ved utgangen av inntektsåret."
+      },
+      "source": "lovdata.no, skatteloven § 2-38 and § 10-4, read 2 December 2026. The § 2-38 page lists an amendment of 22 Dec 2025 nr. 119 in force from income year 2026; its content was not inspected separately.",
+      "uses": [
+        "corporate_rate",
+        "dividend_uplift",
+        "ordinary_income_rate",
+        "personal_gain_uplift"
+      ],
+      "requires_facts": [
+        "holding_owns_more_than_nine_tenths_at_year_end"
+      ],
+      "interpretive_when": "the investment is in fund units: the statute's words reach 'verdipapirfond', but limits by the fund's share portion live in provisions not read (§ 10-20 and regulations). The sketch models directly held shares only."
     }
   }
 }

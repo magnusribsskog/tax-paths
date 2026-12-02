@@ -2,7 +2,7 @@
 
 An offline sketch of a corporate tax strategy engine for small Norwegian companies: it walks the lawful combinations of a company's choices, says what each costs and defers, and labels how sure it is. It comes with an essay, [What the adviser knew](ESSAY.md), and the [roadmap](ROADMAP.md) it implements the first milestone of.
 
-**Not tax advice.** The rule corpus is fifteen values from the 2026 table, read by hand and not reviewed by a tax professional, and the example company is fictional.
+**Not tax advice.** The rule corpus is sixteen values from the 2026 table and one statute (skatteloven § 2-38 with § 10-4), read by hand and not reviewed by a tax professional, and the example company is fictional.
 
 ## Run it
 
@@ -13,6 +13,7 @@ python3 -B -m taxpaths demo                 # a narrated run on the bundled fict
 python3 -B -m taxpaths strategies           # sampled paths that pass the modelled checks, best first; * marks the frontier
 python3 -B -m taxpaths record <id>          # the decision record for one path, as JSON
 python3 -B -m taxpaths rejected             # what was refused, and why
+python3 -B -m taxpaths holding              # over years: holding company vs the bakery vs the owner investing
 python3 -B -m unittest discover -s tests -t .
 ```
 

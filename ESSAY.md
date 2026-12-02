@@ -22,6 +22,16 @@ The labour an adviser actually sells is holding several decisions in view at onc
 
 That second comparison is the one I would show anyone who thinks tax planning is a matter of finding the smallest bill. The answer changes with whose money you count. A tool that hides that inside a single number is giving advice it has not earned.
 
+## The structure everyone sells
+
+The most common piece of advice a small Norwegian company is sold is a holding company: put one between yourself and the business, and let it take the profits. The sketch's `holding` command compares the three ways the bakery's spare 400 000 kr could be invested over years and taken out at the end. The owner could invest it personally, the bakery could invest it itself, or a holding company could.
+
+Against the owner investing personally, a holding company wins once returns have had time to grow, because the owner's own gains are taxed and the holding's are not. Against the bakery investing the money itself, a holding never wins on tax at all. The bakery is a company too, with the same exemption for gains on shares (skatteloven § 2-38), so a holding only adds its own running costs. For a holding to beat the owner investing personally, its yearly cost has to stay under a number the engine prints: about 3 000 to 5 600 kr a year at a 3 % return, and about 16 000 kr over twenty years at 6 %. That is a figure an owner can hold up against an accountant's quote.
+
+None of this says a holding company is a bad idea. Its real reasons are ones the table cannot see. Savings kept in the bakery stand behind the bakery's debts, and the gain on a future sale of the bakery is exempt for a holding but not for a person. Those may well be worth paying for. But they are what the owner is buying, and the tax argument usually offered for it mostly is not. That is the kind of sentence an open model can say and a seller of setups has little reason to.
+
+The statute here was read from Lovdata and its exact words are quoted in the corpus. The model invests only in directly held shares, because the rules for fund units sit in provisions it did not read. The return and the costs are projections, so every row is conditional.
+
 ## Three things a cheap adviser must not do
 
 Advice made cheap is only good if it stays honest. The sketch is built around three failures that would make it worse than no adviser at all.
@@ -36,7 +46,7 @@ These labels describe the evidence the engine had. They are not promises about w
 
 ## The bet underneath
 
-The machine did not read the law. I transcribed fifteen values from the table by hand and wrote down which facts each rule needs. The sketch shows that once someone has done that, the consequences for companies within the model are cheap to recompute and easy for anyone to check. Nobody seriously doubted that.
+The machine did not read the law. I transcribed sixteen values and one statute by hand and wrote down which facts each rule needs. The sketch shows that once someone has done that, the consequences for companies within the model are cheap to recompute and easy for anyone to check. Nobody seriously doubted that.
 
 The roadmap's real wager is the other half: that statute, guidance and rulings can be turned into reviewed, applicable rules cheaply and reliably enough to trust. Nothing here shows that. It is the expensive part, and it is where the next milestone has to earn its keep.
 
@@ -50,7 +60,7 @@ Some advantages are not knowledge at all. A provision written so that only one c
 
 ## What it is not
 
-It is a sketch. It covers one owner with no other income, one company, one income year and adult family members only, and it refuses inputs outside that rather than ignoring them. It uses fifteen values from the 2026 table, read by hand on 2 December 2026 and not reviewed by a tax professional. Two of them are assumptions, and the engine says so. The 2026 shielding rate will not be published until the year is over, so 2025's is used in its place. Salary and dividend are sampled, not solved. It does not model the company-law tests on dividends, the mandatory occupational pension, VAT, wealth tax, holiday pay, administrative cost, or what salary earns in pension rights. It is not advice.
+It is a sketch. It covers one owner with no other income, one company, one income year and adult family members only, and it refuses inputs outside that rather than ignoring them. It uses sixteen values from the 2026 table and one statute, skatteloven § 2-38 with § 10-4, read by hand on 2 December 2026 and not reviewed by a tax professional. Three of them are assumptions, and the engine says so. The 2026 shielding rate will not be published until the year is over, so 2025's is used in its place. Salary and dividend are sampled, not solved. It does not model the company-law tests on dividends, the mandatory occupational pension, VAT, wealth tax, holiday pay, administrative cost, or what salary earns in pension rights. It is not advice.
 
 ## Credits
 

@@ -11,7 +11,10 @@
     "family_member_performs_work:spouse": "false",
     "family_member_paid_market_rate:spouse": "unknown",
     "family_member_performs_work:daughter": "projected",
-    "family_member_paid_market_rate:daughter": "projected"
+    "family_member_paid_market_rate:daughter": "projected",
+    "holding_owns_more_than_nine_tenths_at_year_end": "projected",
+    "investment_return": "projected",
+    "holding_costs": "projected"
   },
   "economy": {
     "profit_before_owner_costs": 1650000,
@@ -85,5 +88,22 @@
       "hourly_rate": 250,
       "note": "The spouse does not work in the bakery."
     }
-  ]
+  ],
+  "long_term_surplus": {
+    "amount": 400000,
+    "note": "Profit the owner does not need for living or the bakery, to be invested in listed Norwegian shares and taken out in full at the end of the horizon.",
+    "returns": [
+      0.0,
+      0.03,
+      0.06
+    ],
+    "horizons": [
+      5,
+      10,
+      20
+    ],
+    "holding_setup_cost": 10000,
+    "holding_annual_cost": 15000,
+    "costs_note": "The owner's own estimate of the holding company's formation, accounts and filing. Fictional, and a projection."
+  }
 }
