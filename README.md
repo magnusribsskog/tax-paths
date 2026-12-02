@@ -2,6 +2,10 @@
 
 An offline sketch of a corporate tax strategy engine for small Norwegian companies: it walks the lawful combinations of a company's choices, says what each costs and defers, and labels how sure it is. It comes with an essay, [What the adviser knew](ESSAY.md), and the [roadmap](ROADMAP.md) it implements the first milestone of.
 
+Alongside it is a research catalogue, [`research/LEVERS.md`](research/LEVERS.md): lawful planning open to a small company, closed holes in the government's own words, arrangements still open, and the places where public information stops, each entry marked by how it was verified. Its tools read statute text from Lovdata (`tools/lovdata.py`) and triage amendment dates for unusual boundaries (`tools/fingerprints.py`).
+
+The essay's position, in one line: this does not fix inequality; it makes the system readable, so open holes close sooner and the debate has numbers.
+
 **Not tax advice.** The rule corpus is sixteen values from the 2026 table and one statute (skatteloven § 2-38 with § 10-4), read by hand and not reviewed by a tax professional, and the example company is fictional.
 
 ## Run it

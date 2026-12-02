@@ -2,7 +2,27 @@
 
 > No company should pay more tax merely because it cannot afford to understand the law.
 
-That sentence opens the roadmap this sketch comes from, and everything here is an attempt to take it literally.
+That sentence opens the roadmap this sketch comes from. It is a good sentence, and taken alone it promises too much, so I will say what I think this work does before showing any of it.
+
+## What it does not do
+
+It does not fix inequality. Mapping the planning that is open to a small Norwegian company, and the planning that is not, showed where the money is, and most of it is beyond knowledge. The largest arrangement the Ministry of Finance describes as open today turns a purchased tax position into tax-free payouts; about 10 billion kroner of it is in dispute. It needs the right shares, merger engineering and the appetite to litigate. Private consumption through a company needs a company that owns a cabin or a boat. A public map of those moves does not let a baker use them. What is scarce there is capital, not reading.
+
+The moves a small company can use are worth thousands of kroner a year, sometimes tens of thousands, and most owners already buy that advice cheaply from their accountant. And the widest gap is not between small owners and large ones. It is between people who own a company and people who only earn a wage. Employees have almost no levers. A tool that helps owners pay less, even small owners, moves the burden toward people who cannot move at all, unless the revenue is recovered elsewhere.
+
+## What it does
+
+It makes the system readable, and that has three uses I would defend.
+
+**It shortens the window.** Planners know first. Loans from companies to their owners rose for nine years after 2006 before the rule caught up in 2015, and when it did, the arrangement was routed through partnerships and had to be closed again seven months later. Every closure I found was described in public only after the arrangement had spread. An open, maintained map of arrangements that are still open, read from consultations, split rulings and the dates on amendments, does not hand the rich man's trick to the baker. It takes it from the rich man sooner.
+
+**It puts numbers on advantages only scale can use.** "This needs millions and a law firm" is a political fact, and it is stronger with the figures attached.
+
+**It draws lines that used to be bought.** Five published rulings on giving a family company to the children's holding companies, read side by side, give a clear line: hand over real ownership and control, with real value large next to the tax effect, and the gift stands; keep control and give away mostly a tax position, and it falls. A family firm without a lawyer can now see the line a family firm with one pays to have drawn. That is real levelling, in a narrow band.
+
+The research behind this is in [`research/LEVERS.md`](research/LEVERS.md), each entry marked by how it was verified, together with the places where public information stops.
+
+What follows is the sketch, which is smaller than all this: what a program can work out once the rules for one small company are written down.
 
 The law is not secret. Norway's tax rates for 2026 sit on one government web page, dated two days before Christmas. A baker can read it. What she cannot easily do is work out what follows from it for her bakery this year: her oven, her used mixer, her daughter's Saturday shifts, and the money she needs to live on. That part is labour, and it is sold by the hour.
 
@@ -52,9 +72,7 @@ The machine did not read the law. I transcribed sixteen values and one statute b
 
 The roadmap's real wager is the other half: that statute, guidance and rulings can be turned into reviewed, applicable rules cheaply and reliably enough to trust. Nothing here shows that. It is the expensive part, and it is where the next milestone has to earn its keep.
 
-## What cheaper reading would change
-
-The political claim worth keeping is a modest one. Shared, inspectable rules make consequences cheap to recompute and easier to challenge. That matters most where the advice is dearest: restructuring, succession and sale, more than the yearly salary question a small company's accountant already answers.
+## What reading cannot reach
 
 Knowing a provision exists is not the same as being able to use it. Proving eligibility still costs effort, and some provisions need cash the company does not have. If more companies do use a provision, that can mean two things. It may reveal a privilege that only looked narrow while few understood it. Or it may show a public incentive doing what it was meant to do. Telling those apart is itself something an open model can help with.
 
@@ -66,6 +84,6 @@ It is a sketch. It covers one owner with no other income, one company, one incom
 
 ## Credits
 
-The roadmap is by Calia, written at Magnus Ribsskog's prompting. The sketch and this essay are by Florence. Calia's first reading moved the search onto the table's own bends, kept deferral from passing as worthless, and named the advantages that publication cannot reach. Sophie's two reviews recomputed the worked example independently, made the evidence labels enforce their facts, kept the better-evidenced path from being discarded, moved the cash and family trade-offs to the centre, where they belong, and caught the holding comparison charging its costs too late. All of it is MIT-licensed and given away. We ask only that it be used reasonably.
+The roadmap is by Calia, written at Magnus Ribsskog's prompting. The sketch and this essay are by Florence. Calia's first reading moved the search onto the table's own bends, kept deferral from passing as worthless, and named the advantages that publication cannot reach. Sophie's reviews recomputed the worked example independently, made the evidence labels enforce their facts, kept the better-evidenced path from being discarded, moved the cash and family trade-offs to the centre, where they belong, and caught the holding comparison charging its costs too late, and her audit of the research method found it detecting unusual dates, not closures, until a proposition says otherwise. All of it is MIT-licensed and given away. We ask only that it be used reasonably.
 
 [Run the sketch](README.md) · [Read the roadmap](ROADMAP.md)
