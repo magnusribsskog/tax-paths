@@ -23,7 +23,7 @@
       "value": {"a": 0.30, "b": 0.20, "c": 0.24, "d": 0.20, "e": 0.14, "f": 0.12, "g": 0.05, "h": 0.04, "i": 0.02, "j": 0.10},
       "status": "published", "source": "Skattesatser 2026: saldoavskrivning per saldogruppe"
     },
-    "basic_amount_G":            {"value": 136549,  "status": "published", "source": "Regjeringen / NAV: grunnbeløpet fra 1. mai 2026. Used only to report pension-earning income (folketrygd opptjening up to 7.1 G)."}
+    "basic_amount_G_average":    {"value": 134419,  "status": "published", "source": "NAV, grunnbeløpet: gjennomsnittlig G for 2026. Used only to report pension-earning income (folketrygd opptjening up to 7.1 × average G)."}
   },
   "rules": {
     "salary": {
@@ -50,7 +50,7 @@
       "anti_avoidance": "The asset must be acquired for the business. Buying an asset only for the deduction is not a business acquisition."
     },
     "direct_expense": {
-      "summary": "An asset costing up to the direct-expense limit, or with an expected economic life under three years, may be deducted in full in the year of purchase.",
+      "summary": "An asset costing less than the direct-expense limit, or with an expected economic life under three years, may be deducted in full in the year of acquisition.",
       "uses": ["direct_expense_limit"],
       "requires_facts": ["asset_commercially_needed"],
       "interpretive_when": "the short-life route is used: whether a (used) asset's remaining economic life is under three years is a judgement on experience and statistics (Skatte-ABC D-3-2), not a number in the table."

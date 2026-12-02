@@ -9,7 +9,9 @@
     "asset_commercially_needed:laptop": "established",
     "asset_commercially_needed:boat": "false",
     "family_member_performs_work:son": "projected",
-    "family_member_performs_work:spouse": "false"
+    "family_member_paid_market_rate:son": "projected",
+    "family_member_performs_work:spouse": "false",
+    "family_member_paid_market_rate:spouse": "unknown"
   },
   "economy": {
     "profit_before_owner_costs": 1650000,
@@ -18,18 +20,20 @@
     "distributable_equity": 900000,
     "share_basis": 30000,
     "owner_other_income": 0,
-    "owner_cash_need": 520000
+    "owner_cash_need": 520000,
+    "opening_unused_shielding": 0
   },
   "assets": [
-    {"id": "oven",   "label": "deck oven, new",           "cost": 240000, "group": "d", "options": ["buy_2026", "buy_2027"]},
+    {"id": "oven",   "label": "deck oven, new (acquired = delivered)",           "cost": 240000, "group": "d", "options": ["acquire_2026", "acquire_2027"]},
     {"id": "mixer",  "label": "dough mixer, used",        "cost": 45000,  "group": "d", "options": ["saldo", "short_life_expense"],
      "note": "Second-hand; the seller says three more years at most. Whether its remaining economic life is under three years is a judgement."},
     {"id": "laptop", "label": "laptop for the till",      "cost": 24000,  "group": "d", "options": ["expense"]},
-    {"id": "boat",   "label": "leisure boat",             "cost": 180000, "group": "d", "options": ["buy_2026"]}
+    {"id": "boat",   "label": "leisure boat",             "cost": 180000, "group": "d", "options": ["acquire_2026"]}
   ],
   "family_hires": [
-    {"id": "son",    "label": "son's summer job in the bakery", "salary": 60000,
-     "note": "Planned for next summer: the work has not happened yet."},
+    {"id": "son",    "label": "son's Christmas-rush job in the bakery", "salary": 60000,
+     "age": 17, "other_earnings_2026": 0,
+     "note": "Planned for the Christmas rush, December 2026, to be paid that month: the work has not happened yet."},
     {"id": "spouse", "label": "salary to spouse",               "salary": 200000,
      "note": "The spouse does not work in the bakery."}
   ]

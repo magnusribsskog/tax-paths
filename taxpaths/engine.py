@@ -76,7 +76,7 @@ def owner_tax(r, wage, dividend, share_basis):
 
 
 def family_tax(r, wage):
-    """A family member with no other income: the same arithmetic, salary only."""
+    """One family member, assumed to have no other income in the year: salary only."""
     t = owner_tax(r, wage, 0, 0)
     return sum(t.values())
 
@@ -112,8 +112,9 @@ def asset_choices(company, r):
             status, reasons, rules = need, list(why), ["saldo_depreciation"]
             if opt == "expense" or opt == "short_life_expense":
                 rules = ["direct_expense"]
-                if opt == "expense" and a["cost"] > r["direct_expense_limit"]:
-                    status, reasons = REJECTED, reasons + [f"{a['label']} costs more than the direct-expense limit."]
+                if opt == "expense" and a["cost"] >= r["direct_expense_limit"]:
+                    # Durable assets qualify by price only when they cost strictly less (Skatte-ABC D-3).
+                    status, reasons = REJECTED, reasons + [f"{a['label']} does not cost less than the direct-expense limit."]
                 if opt == "short_life_expense" and status != REJECTED:
                     status = min(status, INTERPRETIVE, key=RANK.get)
                     reasons.append(f"{a['label']}: deducting it at once rests on its remaining life being under "
@@ -130,7 +131,10 @@ def asset_choices(company, r):
 def hire_choices(company):
     out = []
     for h in company["family_hires"]:
-        status, why = classify_fact(company, f"family_member_performs_work:{h['id']}", h["label"])
+        status, why = SUPPORTED, []
+        for fact in (f"family_member_performs_work:{h['id']}", f"family_member_paid_market_rate:{h['id']}"):
+            s, w = classify_fact(company, fact, h["label"])
+            status, why = min(status, s, key=RANK.get), why + w
         out.append([
             Choice(f"{h['id']}=no", f"{h['label']}: no", SUPPORTED),
             Choice(f"{h['id']}=yes", f"{h['label']}: {h['salary']:,} kr", status, why, ["family_salary"]),
@@ -149,7 +153,7 @@ def asset_effects(company, r, picked):
         a = by_id[aid]
         if opt == "no":
             continue                        # not bought: no cash, no deduction, no basis
-        if opt == "buy_2027":
+        if opt == "acquire_2027":
             carried += a["cost"]            # bought next year: the whole basis is still ahead
             continue
         cash += a["cost"]
@@ -167,8 +171,9 @@ def asset_effects(company, r, picked):
 def evaluate(company, r, picked, wage, dividend):
     e = company["economy"]
     hires = {h["id"]: h for h in company["family_hires"]}
-    family_wages = sum(hires[c.key.split("=")[0]]["salary"] for c in picked
-                       if c.key.split("=")[0] in hires and c.key.endswith("=yes"))
+    hired = [hires[c.key.split("=")[0]]["salary"] for c in picked
+             if c.key.split("=")[0] in hires and c.key.endswith("=yes")]
+    family_wages = sum(hired)
     deduction, asset_cash, carried = asset_effects(company, r, picked)
 
     aga = r["employer_contribution_rate"]
@@ -180,7 +185,7 @@ def evaluate(company, r, picked, wage, dividend):
 
     t = owner_tax(r, wage, dividend, e["share_basis"])
     owner_cash = wage + dividend - sum(t.values())
-    family_net = family_wages - family_tax(r, family_wages) if family_wages else 0.0
+    family_net = sum(w - family_tax(r, w) for w in hired)        # each person taxed separately
     company_cash = e["opening_cash"] + after_tax_profit - asset_cash - dividend
     retained = after_tax_profit - dividend    # this year's addition to equity
 
@@ -203,9 +208,11 @@ def evaluate(company, r, picked, wage, dividend):
         "retained_this_year": round(retained), "latent_dividend_tax": round(latent_tax),
         "deductions_carried_forward": round(carried + loss_carried),
         "company_cash_end": round(company_cash),
-        "pension_earning_salary": round(min(wage, 7.1 * r["basic_amount_G"])),
-        "all_in_value": round(all_in),
-        "feasible": dividend <= e["distributable_equity"] and company_cash >= e["cash_buffer"],
+        "pension_earning_salary": round(min(wage, 7.1 * r["basic_amount_G_average"])),
+        "score": round(all_in),
+        # Only the model's screens: last year's distributable equity and a cash buffer.
+        # Not the solvency and prudence tests of aksjeloven §§ 3-4, 8-1 and 8-2.
+        "passes_modeled_constraints": dividend <= e["distributable_equity"] and company_cash >= e["cash_buffer"],
         "meets_owner_need": owner_cash >= e["owner_cash_need"],
     }
 
@@ -243,6 +250,25 @@ def candidate_wages(r, step, wage_max):
     return sorted(wages)
 
 
+def candidate_dividends(r, e, step):
+    """The grid, plus the point where this year's shielding deduction is fully used."""
+    shield = e["share_basis"] * r["shielding_rate"]
+    return sorted(set(range(0, int(e["distributable_equity"]) + 1, step)) | {round(shield)})
+
+
+class OutOfModel(ValueError):
+    """An input the sketch does not model. Refused rather than silently ignored."""
+
+
+def check_inputs(company):
+    e = company["economy"]
+    if e.get("owner_other_income", 0):
+        raise OutOfModel("owner_other_income is not modelled: the owner's tax assumes salary and "
+                         "dividend from this company are the only income.")
+    if e.get("opening_unused_shielding", 0):
+        raise OutOfModel("opening_unused_shielding is not modelled: the sketch assumes none.")
+
+
 def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
     """Best path for every lawful combination of discrete choices.
 
@@ -252,9 +278,15 @@ def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
     it reports the range of dividends within `tolerance` kr of the best value.
     Returns the rules, one best path per combination (best first), and the refusals.
     """
+    check_inputs(company)
     r = Rules(corpus)
     paths, refused = [], {}
     e = company["economy"]
+    owner_status, owner_why = classify_fact(company, "owner_works_in_company", "owner's salary")
+    wages = candidate_wages(r, step, wage_max)
+    if owner_status == REJECTED:
+        refused["salary>0"] = {"choice": "salary>0", "reasons": owner_why}
+        wages, owner_status, owner_why = [0], SUPPORTED, []
     for picked, status in combine(company, r):
         if status == REJECTED:
             for c in picked:
@@ -262,28 +294,30 @@ def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
                     refused.setdefault(c.key, {"choice": c.key, "reasons": c.reasons})
             continue
         points = []
-        for wage in candidate_wages(r, step, wage_max):
-            for div in range(0, int(e["distributable_equity"]) + 1, step):
+        for wage in wages:
+            for div in candidate_dividends(r, e, step):
                 m = evaluate(company, r, picked, wage, div)
-                if m["feasible"] and m["meets_owner_need"]:
+                if m["passes_modeled_constraints"] and m["meets_owner_need"]:
                     points.append(m)
         if not points:
             continue
-        top = max(points, key=lambda m: (m["all_in_value"], -m["dividend"]))
+        top = max(points, key=lambda m: (m["score"], -m["dividend"]))
         near = [m["dividend"] for m in points
-                if m["salary"] == top["salary"] and m["all_in_value"] >= top["all_in_value"] - tolerance]
+                if m["salary"] == top["salary"] and m["score"] >= top["score"] - tolerance]
+        if top["salary"] > 0:
+            status = min(status, owner_status, key=RANK.get)
         top.update(choices=[c.key for c in picked], status=status, certainty=RANK[status],
-                   reasons=[x for c in picked for x in c.reasons],
+                   reasons=[x for c in picked for x in c.reasons] + (owner_why if top["salary"] > 0 else []),
                    rules=sorted({"salary", "dividend", "retention"} | {x for c in picked for x in c.rules}),
                    dividend_range=[min(near), max(near)])
         paths.append(top)
-    paths.sort(key=lambda m: (-m["all_in_value"], -m["certainty"]))
+    paths.sort(key=lambda m: (-m["score"], -m["certainty"]))
     return r, paths, list(refused.values())
 
 
 def frontier(paths):
     """The paths nothing else beats on both value and certainty."""
-    return pareto(paths, ["all_in_value", "certainty"])
+    return pareto(paths, ["score", "certainty"])
 
 
 def record(company, corpus, r, m):
@@ -305,10 +339,21 @@ def record(company, corpus, r, m):
         "consequences": {k: m[k] for k in ("owner_cash", "family_net", "corporate_tax", "owner_tax",
                                            "employer_contribution", "tax_paid_this_year", "retained_this_year",
                                            "latent_dividend_tax", "deductions_carried_forward",
-                                           "company_cash_end", "pension_earning_salary", "all_in_value")},
-        "not_modelled": ["equity and solvency rules beyond a cash buffer", "mandatory occupational pension (OTP)",
-                         "later years' rates, and the time value of deferral: deferred items are valued at 2026 rates, undiscounted",
-                         "VAT", "wealth tax on the shares", "the value of pension rights and sick pay that salary earns"],
+                                           "company_cash_end", "pension_earning_salary", "score")},
+        "passes_modeled_constraints": "dividend within last year's distributable equity, and a cash buffer kept",
+        "not_checked": ["the dividend's solvency and prudence tests, aksjeloven §§ 3-4, 8-1 and 8-2",
+                        "mandatory occupational pension (OTP)", "VAT", "wealth tax on the shares"],
+        "score_assumes": ["an illustrative nominal sum: owner's and family's after-tax cash, plus this year's "
+                          "retained operating surplus valued as if paid out later at 2026 rates, plus every "
+                          "future deduction fully used at 2026 rates; undiscounted",
+                          "'retained' is operating surplus after tax and dividend, not accounting equity",
+                          "year-end cash assumes the profit turns into cash, with no other flows",
+                          "no unused shielding from earlier years; this year's unused shielding, which carries "
+                          "forward, is not priced",
+                          "a family hire is paid in 2026 for documented work at market pay, and has no other "
+                          "earnings that year",
+                          "an asset acquired in 2027 is planned, not an existing carryforward; operations and the "
+                          "asset's own economics are held fixed"],
         "classes_are_not_guarantees": "These classes describe the evidence available to the engine, not "
                                       "acceptance by the tax authority.",
     }
