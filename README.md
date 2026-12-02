@@ -1,0 +1,33 @@
+# tax-paths · M0
+
+An offline sketch of a corporate tax strategy engine for small Norwegian companies: it walks the lawful combinations of a company's choices, says what each costs and defers, and labels how sure it is. It comes with an essay, [What the adviser knew](ESSAY.md), and the [roadmap](ROADMAP.md) it implements the first milestone of.
+
+**Not tax advice.** The rule corpus is fifteen values from the 2026 table, read by hand and not reviewed by a tax professional, and the example company is fictional.
+
+## Run it
+
+Python 3.10 or newer, standard library only.
+
+```sh
+python3 -B -m taxpaths demo                 # a narrated run on the bundled fictional bakery (only)
+python3 -B -m taxpaths strategies           # sampled paths that pass the modelled checks, best first; * marks the frontier
+python3 -B -m taxpaths record <id>          # the decision record for one path, as JSON
+python3 -B -m taxpaths rejected             # what was refused, and why
+python3 -B -m unittest discover -s tests -t .
+```
+
+## What it does
+
+- **`rules/no-2026.json`** is the corpus. Each value carries its source and a status: *published*, or *assumed* where the official figure is not yet set or not confirmed for 2026. Each rule names the values it uses, the facts it needs and the anti-avoidance condition to check.
+- **`examples/fjellbakst.json`** is the company. Every fact is *established*, *projected*, *unknown* or *false*.
+- **The engine** forms every combination of discrete choices: how and when to take each asset, each family hire. A choice that needs a false fact is refused. One that needs a projected or unknown fact is *conditional*. One that rests on a judgement is *interpretive*. For each remaining combination it samples the owner's salary (a 10 000 kr grid, the ends, and every point where the corpus's tax function bends) and dividend, keeps the best salaried path *and* the best zero-salary path (so a better-evidenced alternative is never pruned by score), keeps the paths that pass the modelled constraints (last year's distributable equity and a cash buffer, not the solvency tests of aksjeloven §§ 3-4, 8-1, 8-2) and leave the owner the cash they need, and reports the best. Inputs the model does not cover, such as other income for the owner, are refused rather than ignored.
+- **The score** is an illustrative nominal sum: the owner's and family's after-tax cash, plus this year's retained operating surplus *net of the dividend tax it still owes*, plus every future deduction fully used, all at 2026 rates and undiscounted. That is how it tells deferral from saving in nominal terms. It does not count what deferral is worth over time, and a family member's pay is theirs, not the owner's. The demo prints the assumed values and unchecked dividend tests beside its numbers; every assumption is in the decision record (`record <id>`).
+- **The frontier** is the paths nothing beats on both value and certainty.
+
+## Limits
+
+One owner with no other income, one company, one income year, adult family members only. The input contract is checked: a wrong year, an unknown asset option, a missing economy field, a minor or a hire with other earnings is refused with a reason. No mandatory occupational pension, VAT, wealth tax, or equity rules beyond a cash buffer. The value of the pension rights salary earns is reported, not counted. The 2026 shielding rate is not published until the year ends, so 2025's 3.6 % stands in. A grid search, not a solver. The roadmap's M1–M5 are where these go.
+
+## License
+
+MIT. Given away; use it reasonably.
