@@ -159,35 +159,40 @@ class SophiesCases(unittest.TestCase):
 
 class Holding(unittest.TestCase):
     def run_(self, g, n, setup=0, annual=0, group="projected"):
+        from taxpaths import horizon
         c = json.loads(json.dumps(COMPANY))
         c["facts"]["holding_owns_more_than_nine_tenths_at_year_end"] = group
-        from taxpaths import horizon
         return horizon.compare(c, CORPUS, 400000, g, n, setup, annual)
 
-    def test_without_returns_or_costs_all_three_tie(self):
-        x = self.run_(0.0, 10)
-        self.assertEqual(x["personal"], x["inside"])
-        self.assertEqual(x["holding"], x["inside"])
+    def test_without_costs_bakery_and_holding_tie_at_every_return(self):
+        for g in (0.0, 0.03, 0.06):
+            self.assertEqual(self.run_(g, 20)["holding_vs_inside"], 0)
 
     def test_holding_advantage_over_owner_is_tax_on_owner_gain(self):
         x = self.run_(0.06, 20)
-        growth = 1.06 ** 20
-        owner_gain = 400000 * (1 - 0.3784) * (growth - 1)
+        owner_gain = 400000 * (1 - 0.3784) * (1.06 ** 20 - 1)
         self.assertAlmostEqual(x["holding_vs_personal"], 0.3784 * owner_gain, delta=1)
 
-    def test_holding_never_beats_the_bakery_on_tax(self):
-        for g in (0.0, 0.03, 0.06):
-            self.assertLessEqual(self.run_(g, 20, 10000, 15000)["holding_vs_inside"], 0)
+    def test_costs_paid_as_they_fall_due(self):
+        # Sophie's figures, worked from cash flows: 6 %, 20 years, 10 000 up front, 15 000 a year.
+        x = self.run_(0.06, 20, 10000, 15000)
+        self.assertEqual(x["holding"], 434498)
+        self.assertEqual(x["holding_vs_personal"], -155265)
+        self.assertEqual(x["break_even_annual_cost"], 8210)
+
+    def test_break_even_cost_is_where_holding_meets_owner(self):
+        x = self.run_(0.06, 20, 10000, 0)
+        y = self.run_(0.06, 20, 10000, x["break_even_annual_cost"])
+        self.assertLessEqual(abs(y["holding_vs_personal"]), 20)
 
     def test_three_percent_rule_applies_outside_the_group(self):
         inside = self.run_(0.0, 1, group="projected")["holding"]
         outside = self.run_(0.0, 1, group="false")["holding"]
         self.assertAlmostEqual(inside - outside, 0.03 * 400000 * 0.22 * (1 - 0.3784), delta=1)
 
-    def test_break_even_cost_is_where_holding_meets_owner(self):
-        x = self.run_(0.06, 20, 10000, 0)
-        y = self.run_(0.06, 20, 10000, x["break_even_annual_cost"])
-        self.assertLessEqual(abs(y["holding_vs_personal"]), 20)
+    def test_group_condition_must_be_stated(self):
+        with self.assertRaises(engine.OutOfModel):
+            self.run_(0.0, 1, group="unknown")
 
 
 class DemoIsBound(unittest.TestCase):

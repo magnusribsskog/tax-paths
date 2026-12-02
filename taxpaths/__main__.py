@@ -129,26 +129,29 @@ def demo(company, corpus):
 def holding(company, corpus):
     engine.check_inputs(company, corpus)
     s, rows = horizon.table(company, corpus)
-    print(f"{kr(s['amount']).strip()} kr of surplus, already taxed in the company, invested in listed shares and")
-    print("taken out to the owner in full at the end. What the owner ends up with, after all tax:\n")
+    print(f"{kr(s['amount']).strip()} kr of the bakery's surplus, already taxed, invested in listed shares and")
+    print("paid out to the owner in full at the end. What the owner ends up with, after the modelled taxes:\n")
     print(f"   {'return':>6} {'years':>5}  {'owner invests':>13} {'bakery invests':>14} {'holding':>10}"
           f"  {'holding vs owner':>16} {'holding vs bakery':>17} {'pays below, per year':>20}")
     for x in rows:
+        be = kr(x['break_even_annual_cost']) if x['break_even_annual_cost'] > 0 else "     never"
         print(f"   {x['return']:>6.0%} {x['years']:>5}  {kr(x['personal']):>13} {kr(x['inside']):>14} "
               f"{kr(x['holding']):>10}  {x['holding_vs_personal']:>+16,.0f} {x['holding_vs_inside']:>+17,.0f} "
-              f"{(kr(x['break_even_annual_cost']) if x['break_even_annual_cost'] > 0 else '     never'):>20}"
-              .replace(",", " "))
-    print(f"\n   Holding costs assumed: {kr(s['holding_setup_cost']).strip()} kr to set up, "
-          f"{kr(s['holding_annual_cost']).strip()} kr a year ({s['costs_note'].split('.')[0].lower()}).")
-    print("   'Pays below' is the yearly running cost under which the holding beats the owner investing")
-    print("   personally: hold it up against a real quote. Against the bakery investing, no cost is low enough.")
-    print("   Every row is conditional: the return is a projection, the costs are an estimate, and the")
-    print("   holding is assumed to own more than nine-tenths of the bakery at each year end.\n")
-    print("   What the tax figures say: against the owner investing personally, a holding wins once")
-    print("   returns have had time to grow, because the owner's own gains are taxed and the holding's")
-    print("   are not. Against the bakery investing the money itself, the holding never wins on tax:")
-    print("   the bakery is a company too, with the same exemption, and the holding only adds its costs.\n")
-    print("   So the case for a holding company here is not this tax. It is what the table cannot see:")
+              f"{be:>20}".replace(",", " "))
+    print(f"\n   The holding pays {kr(s['holding_setup_cost']).strip()} kr to set up and "
+          f"{kr(s['holding_annual_cost']).strip()} kr at each year end, from its portfolio: the owner's")
+    print("   estimate, fictional. 'Pays below' is the yearly cost, paid the same way, under which the holding")
+    print("   beats the owner investing. Every row is conditional: returns and costs are projections.\n")
+    print("   The firm result: for the same qualifying shares and a full final dividend at the same rates,")
+    print("   the bakery investing and a holding investing get the same tax result. Before costs they tie at")
+    print("   every return. A holding differs only by its own costs and any tax on the dividend up to it.")
+    print("   Against the owner investing, the holding's edge is the tax on the owner's own gains, and it")
+    print("   has to outrun the holding's yearly costs, which also stop earning once paid.\n")
+    print("   " + horizon.EQUIVALENT.replace(". ", ".\n   ", 1) + "\n")
+    print("   The comparison assumes:")
+    for x in horizon.ASSUMES:
+        print(f"   - {x}")
+    print("   Not priced here:")
     for x in horizon.NOT_PRICED:
         print(f"   - {x}")
 
@@ -179,7 +182,13 @@ def main(argv=None):
         except engine.OutOfModel as err:
             sys.exit(f"out of model: {err}")
     if a.cmd == "holding":
-        return holding(company, corpus)
+        # Narrated for the bundled bakery, like demo: its text describes that scenario.
+        if Path(a.company).resolve() != DEFAULT_COMPANY or Path(a.rules).resolve() != DEFAULT_RULES:
+            sys.exit("holding narrates the bundled fictional bakery and rules only.")
+        try:
+            return holding(company, corpus)
+        except engine.OutOfModel as err:
+            sys.exit(f"out of model: {err}")
     try:
         r, paths, rejected = engine.search(company, corpus)
     except engine.OutOfModel as err:

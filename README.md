@@ -13,7 +13,7 @@ python3 -B -m taxpaths demo                 # a narrated run on the bundled fict
 python3 -B -m taxpaths strategies           # sampled paths that pass the modelled checks, best first; * marks the frontier
 python3 -B -m taxpaths record <id>          # the decision record for one path, as JSON
 python3 -B -m taxpaths rejected             # what was refused, and why
-python3 -B -m taxpaths holding              # over years: holding company vs the bakery vs the owner investing
+python3 -B -m taxpaths holding              # over years, for the bundled bakery: holding company vs the bakery vs the owner investing
 python3 -B -m unittest discover -s tests -t .
 ```
 

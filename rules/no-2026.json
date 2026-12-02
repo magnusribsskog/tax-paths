@@ -112,8 +112,8 @@
     },
     "personal_gain_uplift": {
       "value": 1.72,
-      "status": "assumed",
-      "source": "Assumed equal to the dividend uplift (Skattesatser 2026 gives 'oppjusteringsfaktor for utbytte mv.'); the provision for personal share gains (sktl. § 10-31) was not read for this sketch."
+      "status": "published",
+      "source": "skatteloven § 10-31 (Lovdata) applies the uplift to taxable personal share gains after shielding; Skatteetaten, faktor for oppjustering av gevinst/tap eller utbytte på aksjer, income year 2026: 1.72 (37.84 %). Confirmed by Sophie's review, 2 December 2026. Applying it at the end of the horizon is the projection."
     }
   },
   "rules": {
@@ -194,7 +194,7 @@
         "2-38 (6) c": "Bestemmelsene i bokstav a gjelder ikke for utbytte mottatt av selskap mv. som tilhører samme konsern som det utdelende selskap dersom vilkår som fastsatt i § 10-4 første ledd er oppfylt.",
         "10-4 (1)": "morselskapet må eie mer enn ni tideler av aksjene i datterselskapet samt ha en tilsvarende del av stemmene ... Kravene må være oppfylt ved utgangen av inntektsåret."
       },
-      "source": "lovdata.no, skatteloven § 2-38 and § 10-4, read 2 December 2026. The § 2-38 page lists an amendment of 22 Dec 2025 nr. 119 in force from income year 2026; its content was not inspected separately.",
+      "source": "lovdata.no, skatteloven § 2-38 and § 10-4, read 2 December 2026. The amendment of 22 Dec 2025 nr. 119 (lovdata.no/dokument/LTI/lov/2025-12-22-119) changes § 2-38 (7), giving authority to define securities funds by regulation; it does not rewrite the direct-share gain or group-dividend paragraphs cited here. Fund units stay out of scope.",
       "uses": [
         "corporate_rate",
         "dividend_uplift",
