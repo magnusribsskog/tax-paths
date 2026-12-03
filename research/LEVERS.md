@@ -43,6 +43,22 @@ Three free source families did most of the work here:
    says "today's rule gets this wrong" is the government describing a lever
    that is lawful until the change passes.
 
+**Results so far, as a check on the method** (Sophie's ranked list, read
+against the propositions):
+
+| Date | Section | What the proposition says it was | Kind |
+|---|---|---|---|
+| 13 May 2011 | § 10-36 | FIFO made explicit for gifts after a lower court found no basis | clarification (R8) |
+| 13 May 2011 | § 2-38 (3) (e)/(f) | last-minute partnership portfolio switch, named 1 Apr 2011 | closure (R9) |
+| 12 Oct 2017 | § 10-32 (4) | treaty-exempt dividends then a deductible loss; date chosen "for å stoppe" use before adoption | closure (R10) |
+| 26 Dec 2004, 8 Oct 2005 | § 5-2 | temporary relief: goods and services given to tsunami and earthquake aid not taxed as withdrawals | **relief, a negative control** |
+
+The last row is a true false positive: the date is the disaster's, not a
+budget day's, and the change made tax lower. An off-calendar date can be set
+by an outside event (Ot.prp. nr. 92 (2004–2005); Ot.prp. nr. 26 (2005–2006)
+ch. 10; Besl. O. nr. 10 (2005–2006)). Sophie's rule stands: the date finds
+the change, only the proposition says what kind it was.
+
 What the method cannot see is in **Walls**, at the end.
 
 ---
@@ -448,11 +464,10 @@ audits land comes from experience, not from any document.
 ## Next
 
 - Match the remaining strong boundaries, in Sophie's order for a 1–20
-  person AS: 13 May 2011 is done (R8, R9; the before-state is from the
-  proposition's own account, the prior statutory wording not fetched separately);
-  12 Oct 2017 is done (R10); next 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
-  12 Oct 2021 (§ 5-14, options); the § 10-70 exit-tax cutoffs of 2022/2024.
-  For each: the clause before and after, the act and subsection, and the
+  person AS. Done: 13 May 2011 (R8, R9), 12 Oct 2017 (R10), 26 Dec 2004 and
+  8 Oct 2005 (relief, a control; see the method table). Next: 12 Oct 2021
+  (§ 5-14, options), then the § 10-70 exit-tax cutoffs of 2022/2024. For
+  each: the clause before and after, the act and subsection, and the
   proposition's reason, before using the word closure.
 - Read NOU 2026: 9, the 2026 tax commission.
 - Read NOU 2014: 13 § 11.2 and NOU 2022: 20 for their catalogues of
