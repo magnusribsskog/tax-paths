@@ -24,7 +24,7 @@ Three free source families did most of the work here:
    arrangement, the change usually counts from the day it was announced
    (budget day in early October, the revised budget in May), so nobody can
    rush through once it is public. Lovdata prints every amending act with its
-   dates. `tools/fingerprints.py` parses those notes, gives each amending act
+   dates. [`tools/fingerprints.py`](../tools/fingerprints.py) parses those notes, gives each amending act
    its own clauses, and labels every date as enactment, commencement or
    application, strong or weak: 149 dated boundaries, 70 strong
    (`fingerprints-2026-12-02.txt`).
