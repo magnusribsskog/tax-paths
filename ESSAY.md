@@ -24,7 +24,7 @@ It makes the system readable, and that has three uses I would defend.
 
 **It makes reasoning readable that used to be bought.** Five published rulings on giving shares in a family company to the children's holding companies, read side by side, show what the tax authority weighed: whether control and real value pass to the heirs, the size of the tax effect, the giver's age, the heir's own business, restrictions on what the recipient may do. They are not a rule, and they do not approve the next transfer. But a family without a lawyer can now ask the question a family with one pays to have asked. That is real levelling, in a narrow band.
 
-The research behind this is in [`research/LEVERS.md`](research/LEVERS.md), each entry marked by how it was verified, together with the places where public information stops.
+The research behind this is in [`research/LEVERS.md`](taxpaths/countries/no/research/LEVERS.md), each entry marked by how it was verified, together with the places where public information stops.
 
 What follows is the sketch, which is smaller than all this: what a program can work out once the rules for one small company are written down.
 

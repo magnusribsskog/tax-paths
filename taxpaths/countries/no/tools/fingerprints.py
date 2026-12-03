@@ -1,7 +1,7 @@
 """Triage a Norwegian statute's amendment notes for unusual application boundaries.
 
-    python3 tools/fingerprints.py --fetch DIR       # download every chapter of skatteloven (HTML)
-    python3 tools/fingerprints.py SOURCE            # SOURCE: that DIR, or a plain-text dump
+    python3 -I taxpaths/countries/no/tools/fingerprints.py --fetch DIR       # download every chapter of skatteloven (HTML)
+    python3 -I taxpaths/countries/no/tools/fingerprints.py SOURCE            # SOURCE: that DIR, or a plain-text dump
 
 Ordinary tax changes apply from 1 January or "from the income year". When the
 government closes a planning arrangement it often makes the change count from

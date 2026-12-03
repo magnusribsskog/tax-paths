@@ -1,7 +1,7 @@
 """Print the verbatim text of sections of a Norwegian statute from lovdata.no.
 
-    python3 tools/lovdata.py 5-22 10-11            # skatteloven by default
-    python3 tools/lovdata.py --law 2000-11-24-81 2-3
+    python3 -I taxpaths/countries/no/tools/lovdata.py 5-22 10-11            # skatteloven by default
+    python3 -I taxpaths/countries/no/tools/lovdata.py --law 2000-11-24-81 2-3
 
 The catalogue cites the law, not a summary of it: this fetches the public
 consolidated text (lovdata.no is free and needs no login) and prints each
