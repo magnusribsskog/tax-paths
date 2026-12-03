@@ -350,7 +350,9 @@ What the method cannot see is in **Walls**, at the end.
   tapsfradrag når utbytte er skattefritt etter skatteavtale"; skatteloven
   § 10-32 (4), act 19 Dec 2017 no. 121, "med virkning fra 12 okt 2017".
 - **Why it existed:** some treaties exempt dividends in Norway while leaving
-  Norway the right to tax gains, and therefore the duty to allow losses. The
+  Norway the right to tax gains; under ordinary Norwegian rules (§ 10-31
+  second paragraph) a loss on the same shares is then deductible, which the
+  ministry calls "symmetri". The
   ministry's case is Singapore (art. 24 (2) (c), at least 25 % ownership).
   Where Singapore counts as a low-tax country the participation exemption
   does not apply, so the treaty gives "en asymmetrisk skattemessig behandling
@@ -365,13 +367,21 @@ What the method cannot see is in **Walls**, at the end.
 - **Who saw it:** "De siste årene har Skatteetaten sett eksempel på
   tilpasning". Detected in practice, not first named in a white paper.
 - **The change:** "et beregnet tap ved realisasjon reduseres med mottatt
-  utbytte de siste ti år". Gains are untouched. The ten years are an
-  administrative limit; the ministry expects an idle company kept for ten
-  years before a loss sale may still fall under the general anti-avoidance
-  rule.
-- **Who could use it:** a Norwegian company able to buy 25 % of a company
-  abroad under a treaty of this kind. Cross-border and capital-dependent: a
-  scale advantage, now closed. "Forslaget antas derfor ikke å ha store
+  utbytte de siste ti år": treaty-exempt dividends on the shares sold,
+  received in the shareholder's ownership within the preceding ten years.
+  Gains are untouched. The ministry says it "vil også kunne treffe mer
+  reelle tapssituasjoner": real losses can be cut too. The ten years are an
+  administrative limit; for an idle company held past them, the ministry
+  pointed to the general anti-avoidance doctrine (in 2017 unwritten;
+  codified as § 13-2 from 2020). The observed cases establish use; they do
+  not establish that the arrangement would have survived a challenge.
+- **Who could use it:** cross-border, dependent on the investment and on
+  the ability to use the deduction (Sophie's wording). The clause needs at
+  least 25 % of share capital and equivalent voting control, with no size
+  floor: a small Norwegian company could hold such a stake in a small
+  venture abroad. Whether it can take a distribution and use the loss
+  depends on its rights, the sums and its Norwegian taxable income. Not a
+  scale-only advantage; specialist. "Forslaget antas derfor ikke å ha store
   provenyvirkninger."
 - **Method note:** ch. 13.5 gives the reason for the budget-day date in the
   ministry's own words: "man ønsker å stoppe at denne type tilpasninger kan
