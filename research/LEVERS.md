@@ -295,6 +295,49 @@ What the method cannot see is in **Walls**, at the end.
 - **The engine refuses it.** Listed because it shows what the field looks
   like at the top, in numbers.
 
+### R8. Choosing which shares to give away (closed 13 May 2011)
+- **Source (text):** Prop. 116 LS (2010–2011), ch. 6 "FIFU-prinsippet og
+  gåver", tilråding 13. mai 2011; skatteloven § 10-36 first paragraph.
+- **The rule:** shares bought first count as sold first (FIFO). Before the
+  1992 reform owners could choose, and "mange valte å realisere aksjane med
+  høgast inngangsverdi først", building up untaxed reserves.
+- **The gap:** § 10-36 spoke of "realisasjon", and a gift is not a
+  realisation (§ 9-2 third paragraph). The ministry already read FIFO as
+  covering gifts (statement of 9 March 2006), so that "ein givar ikkje kan
+  velje å bli sittande igjen med dei aksjane som har lågast inngangsverdi",
+  but "ein nyleg avsagt underrettsdom" held this lacked a statutory basis.
+- **The change:** the law now says so expressly, "straks med verknad frå og
+  med 13. mai 2011". The ministry expected no "monalege administrative eller
+  økonomiske verknader".
+- **For a small company:** relevant to any family handover of shares bought
+  in several lots (L12). It is a line, not a lever: you give the oldest
+  shares first.
+- **Fingerprint note:** a gap opened by a court, not by planners. The
+  application date marks a clarification, which is why Sophie's rule holds:
+  the proposition, not the date, says what kind of change it was.
+
+### R9. Reshuffling a partnership's portfolio before selling the stake (closed 13 May 2011)
+- **Source (text):** Prop. 116 LS (2010–2011), ch. 4; skatteloven § 2-38
+  third paragraph (e) and (f).
+- **The rule before:** when a company sells its stake in a partnership, the
+  whole gain is exempt and no loss deductible if at least 90 % of the
+  partnership's shares qualify for the exemption at the time of sale;
+  above 10 % non-qualifying, the whole gain is taxed and the loss deductible.
+- **The move, in the ministry's words:** "Ved å justere aksjeporteføljen i
+  det deltakarlikna selskapet rett før salet av eigardelen, vil seljar kunne
+  tilpasse seg inn i eller ut av fritaksmetoden, utifrå ei vurdering av om
+  eigardelen kjem til å bli selt med gevinst eller tap."
+- **The change:** the portfolio test must now be met over two years, for
+  gains and losses "realiserte frå og med 13. mai 2011".
+- **Who could use it:** a company owning a stake in a partnership that holds
+  shares outside the exemption (low-tax countries, or portfolio holdings
+  outside the EEA) near the 10 % line. That needs a structure most companies
+  with 1–20 people do not have: an advantage of scale and sophistication,
+  now closed.
+- **Window note (for W1):** the ministry had already named the template as
+  open to "skattemessige tilpassingar" in Meld. St. 11 (2010–2011) before
+  closing it. The white paper's date is not yet checked.
+
 ## Walls: where public information stops
 
 Each wall is described as precisely as I could establish it, with what is
@@ -350,8 +393,9 @@ audits land comes from experience, not from any document.
 ## Next
 
 - Match the remaining strong boundaries, in Sophie's order for a 1–20
-  person AS: 13 May 2011 (§ 10-36 with § 2-38, act 24 Jun 2011 no. 23);
-  12 Oct 2017 (§ 10-32 (4)); 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
+  person AS: 13 May 2011 is done (R8, R9; the before-state is from the
+  proposition's own account, the prior statutory wording not fetched separately);
+  next 12 Oct 2017 (§ 10-32 (4)); 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
   12 Oct 2021 (§ 5-14, options); the § 10-70 exit-tax cutoffs of 2022/2024.
   For each: the clause before and after, the act and subsection, and the
   proposition's reason, before using the word closure.
