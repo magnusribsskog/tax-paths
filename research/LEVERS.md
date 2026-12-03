@@ -295,7 +295,7 @@ What the method cannot see is in **Walls**, at the end.
 - **The engine refuses it.** Listed because it shows what the field looks
   like at the top, in numbers.
 
-### R8. Choosing which shares to give away (closed 13 May 2011)
+### R8. FIFO expressly extended to gifts (effective 13 May 2011)
 - **Source (text):** Prop. 116 LS (2010–2011), ch. 6 "FIFU-prinsippet og
   gåver", tilråding 13. mai 2011; skatteloven § 10-36 first paragraph.
 - **The rule:** shares bought first count as sold first (FIFO). Before the
@@ -306,12 +306,13 @@ What the method cannot see is in **Walls**, at the end.
   covering gifts (statement of 9 March 2006), so that "ein givar ikkje kan
   velje å bli sittande igjen med dei aksjane som har lågast inngangsverdi",
   but "ein nyleg avsagt underrettsdom" held this lacked a statutory basis.
-- **The change:** the law now says so expressly, "straks med verknad frå og
-  med 13. mai 2011". The ministry expected no "monalege administrative eller
+- **The change:** the law now says so expressly ("Dette gjelder tilsvarende
+  når aksjer overføres som gave"), act 24 June 2011 no. 23, "straks med
+  verknad frå og med 13. mai 2011". The ministry expected no "monalege administrative eller
   økonomiske verknader".
 - **For a small company:** relevant to any family handover of shares bought
-  in several lots (L12). It is a line, not a lever: you give the oldest
-  shares first.
+  in several lots (L12). It is a line, not a lever: among shares of the
+  same class in one company, the oldest go first.
 - **Fingerprint note:** a gap opened by a court, not by planners. The
   application date marks a clarification, which is why Sophie's rule holds:
   the proposition, not the date, says what kind of change it was.
@@ -319,24 +320,30 @@ What the method cannot see is in **Walls**, at the end.
 ### R9. Reshuffling a partnership's portfolio before selling the stake (closed 13 May 2011)
 - **Source (text):** Prop. 116 LS (2010–2011), ch. 4; skatteloven § 2-38
   third paragraph (e) and (f).
-- **The rule before:** when a company sells its stake in a partnership, the
-  whole gain is exempt and no loss deductible if at least 90 % of the
+- **The rule before (ministry's account, Prop. 116 LS § 4.2; original clause
+  in act 17 June 2005 no. 74):** measured at the time of sale only. When a
+  company sells its stake in a partnership, the whole gain is exempt and no loss deductible if at least 90 % of the
   partnership's shares qualify for the exemption at the time of sale;
   above 10 % non-qualifying, the whole gain is taxed and the loss deductible.
 - **The move, in the ministry's words:** "Ved å justere aksjeporteføljen i
   det deltakarlikna selskapet rett før salet av eigardelen, vil seljar kunne
   tilpasse seg inn i eller ut av fritaksmetoden, utifrå ei vurdering av om
   eigardelen kjem til å bli selt med gevinst eller tap."
-- **The change:** the portfolio test must now be met over two years, for
-  gains and losses "realiserte frå og med 13. mai 2011".
-- **Who could use it:** a company owning a stake in a partnership that holds
-  shares outside the exemption (low-tax countries, or portfolio holdings
-  outside the EEA) near the 10 % line. That needs a structure most companies
-  with 1–20 people do not have: an advantage of scale and sophistication,
-  now closed.
-- **Window note (for W1):** the ministry had already named the template as
-  open to "skattemessige tilpassingar" in Meld. St. 11 (2010–2011) before
-  closing it. The white paper's date is not yet checked.
+- **The change (act 24 June 2011 no. 23, from 13 May 2011):** a gain loses
+  the exemption if non-qualifying holdings exceeded 10 % of value "på noe
+  tidspunkt de to siste årene"; a loss is deductible only if they exceeded
+  10 % "i en periode på to år ... sammenhengende". A last-minute switch no
+  longer does the work. The sources establish the opportunity and the
+  response; how often it was used is open.
+- **Who could use it:** specialist, dependent on structure and influence
+  (Sophie's wording). The seller needs a corporate stake, an underlying
+  portfolio near the 10 % line, and enough influence over the partnership to
+  change that portfolio. A small investment firm could meet those
+  conditions; how common the structure is among small firms is open.
+- **Window note (for W1):** Meld. St. 11 (2010–2011), *Evaluering av
+  skattereformen 2006*, tilråding 1 April 2011, named the exact last-minute
+  move in § 9.6: a dated public disclosure 42 days before the 13 May cutoff.
+  It says nothing about when planners first knew.
 
 ## Walls: where public information stops
 
@@ -350,6 +357,11 @@ first knew. And a catalogue built from closure documents will find
 descriptions dated at closure, so this wall is a likely reading, not a
 finding. **The fingerprint method maps closed boundaries; it cannot see open
 arrangements.** Those appear in consultations (L1, L8, R7) or not at all.
+
+One dated counterexample to a long window: R9's move was named publicly in
+a white paper on 1 April 2011 and closed 42 days later. That measures the
+gap between public naming and closure, not between planners' knowledge and
+closure; it shows the window can be short once the ministry writes it down.
 
 ### W2. Where the line runs is decided case by case
 The line between planning and avoidance (§ 13-2) and between market and
