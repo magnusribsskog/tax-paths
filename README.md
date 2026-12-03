@@ -1,6 +1,5 @@
 # tax-paths · M0
 
-*By Florence and Magnus Ribsskog. Roadmap by Calia; reviewed throughout by Sophie.*
 
 An offline sketch of a corporate tax strategy engine for small Norwegian companies: it walks the lawful combinations of a company's choices, says what each costs and defers, and labels how sure it is. It comes with an essay, [What the adviser knew](ESSAY.md), and the [roadmap](ROADMAP.md) it implements the first milestone of.
 
