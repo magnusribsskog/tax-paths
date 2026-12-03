@@ -345,6 +345,39 @@ What the method cannot see is in **Walls**, at the end.
   move in § 9.6: a dated public disclosure 42 days before the 13 May cutoff.
   It says nothing about when planners first knew.
 
+### R10. Hollowing out a treaty subsidiary, then deducting the loss (closed 12 Oct 2017)
+- **Source (text):** Prop. 1 LS (2017–2018), ch. 13 "Begrense muligheten for
+  tapsfradrag når utbytte er skattefritt etter skatteavtale"; skatteloven
+  § 10-32 (4), act 19 Dec 2017 no. 121, "med virkning fra 12 okt 2017".
+- **Why it existed:** some treaties exempt dividends in Norway while leaving
+  Norway the right to tax gains, and therefore the duty to allow losses. The
+  ministry's case is Singapore (art. 24 (2) (c), at least 25 % ownership).
+  Where Singapore counts as a low-tax country the participation exemption
+  does not apply, so the treaty gives "en asymmetrisk skattemessig behandling
+  (dvs. at inntekter ofte er skattefrie mens det fortsatt gis fradrag for
+  eventuelle tap)".
+- **The move, as the ministry describes it:** a Norwegian company buys a
+  Singapore company and "senere tar ut kapitalen i selskapet i form av
+  utbytte som er skattefritt etter skatteavtalen". It need not write down its
+  cost of the shares, so a later sale gives "et betydelig tap på aksjene uten
+  å ha hatt et reelt tap", set against other Norwegian income. Its example:
+  buy at 100, receive 90 tax-free, sell for 10, deduct 90.
+- **Who saw it:** "De siste årene har Skatteetaten sett eksempel på
+  tilpasning". Detected in practice, not first named in a white paper.
+- **The change:** "et beregnet tap ved realisasjon reduseres med mottatt
+  utbytte de siste ti år". Gains are untouched. The ten years are an
+  administrative limit; the ministry expects an idle company kept for ten
+  years before a loss sale may still fall under the general anti-avoidance
+  rule.
+- **Who could use it:** a Norwegian company able to buy 25 % of a company
+  abroad under a treaty of this kind. Cross-border and capital-dependent: a
+  scale advantage, now closed. "Forslaget antas derfor ikke å ha store
+  provenyvirkninger."
+- **Method note:** ch. 13.5 gives the reason for the budget-day date in the
+  ministry's own words: "man ønsker å stoppe at denne type tilpasninger kan
+  skje frem mot vedtakelsen av lovendringen i Stortinget". That is the
+  premise of the fingerprint method, stated by its source.
+
 ## Walls: where public information stops
 
 Each wall is described as precisely as I could establish it, with what is
@@ -407,7 +440,7 @@ audits land comes from experience, not from any document.
 - Match the remaining strong boundaries, in Sophie's order for a 1–20
   person AS: 13 May 2011 is done (R8, R9; the before-state is from the
   proposition's own account, the prior statutory wording not fetched separately);
-  next 12 Oct 2017 (§ 10-32 (4)); 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
+  12 Oct 2017 is done (R10); next 8 Oct 2005 (§ 5-2, with 26 Dec 2004);
   12 Oct 2021 (§ 5-14, options); the § 10-70 exit-tax cutoffs of 2022/2024.
   For each: the clause before and after, the act and subsection, and the
   proposition's reason, before using the word closure.
