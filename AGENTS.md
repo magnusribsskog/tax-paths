@@ -11,6 +11,6 @@ Keep domestic tax models in `taxpaths/countries/<code>/`, where `<code>` is the 
 ## Verify the new calculation
 
 - Add a country test package with `__init__.py` and name its test modules `checks_*.py` so the repository suite finds them. Work out an expected result from the source and example independently of the code. For each new eligibility threshold, test just below, at, and just above it using the amount the rule actually measures. For example, when a rate applies only up to a dividend allowance, include a case where the dividend fits even though profit before company tax exceeds the allowance.
-- Run the country example through `python3 -B -m taxpaths --country <CODE> demo` and run `python3 -B -m unittest discover -s tests -t .` from the repo root. Check that the new country's tests were collected. Report the supported case, its sources, and what you ran.
+- Run the country example through its documented CLI command, such as `python3 -B -m taxpaths --country <CODE> demo`, and run `python3 -B -m unittest discover -s tests -t .` from the repo root. The suite checks that every registered country has a guide and discoverable tests. Report the supported case, its sources, and what you ran.
 
 Shared code covers country selection, evidence and provenance, and comparisons. Keep tax formulas, local legal assumptions, currency formatting, and source acquisition inside the country that uses them. Keep research observations distinguishable from rules used in calculations. Norway is the compatibility default for the original CLI.
