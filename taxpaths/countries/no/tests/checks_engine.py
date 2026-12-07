@@ -2,11 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
-from taxpaths import engine
+from .. import engine, horizon
 
-ROOT = Path(__file__).resolve().parent.parent
-CORPUS = engine.load_json(ROOT / "rules" / "no-2026.json")
-COMPANY = engine.load_json(ROOT / "examples" / "fjellbakst.json")
+COUNTRY = Path(__file__).resolve().parents[1]
+ROOT = COUNTRY.parents[2]
+CORPUS = engine.load_json(COUNTRY / "rules" / "no-2026.json")
+COMPANY = engine.load_json(COUNTRY / "examples" / "fjellbakst.json")
 
 
 class Arithmetic(unittest.TestCase):
@@ -159,7 +160,6 @@ class SophiesCases(unittest.TestCase):
 
 class Holding(unittest.TestCase):
     def run_(self, g, n, setup=0, annual=0, group="projected"):
-        from taxpaths import horizon
         c = json.loads(json.dumps(COMPANY))
         c["facts"]["holding_owns_more_than_nine_tenths_at_year_end"] = group
         return horizon.compare(c, CORPUS, 400000, g, n, setup, annual)
@@ -193,6 +193,21 @@ class Holding(unittest.TestCase):
     def test_group_condition_must_be_stated(self):
         with self.assertRaises(engine.OutOfModel):
             self.run_(0.0, 1, group="unknown")
+
+
+class CountryScope(unittest.TestCase):
+    def test_corpus_for_another_country_is_refused(self):
+        corpus = dict(CORPUS, jurisdiction="SE")
+        with self.assertRaisesRegex(engine.OutOfModel, "jurisdiction NO"):
+            engine.check_inputs(COMPANY, corpus)
+
+    def test_holding_refuses_another_country_and_a_different_year(self):
+        foreign = dict(CORPUS, jurisdiction="SE")
+        with self.assertRaisesRegex(engine.OutOfModel, "jurisdiction NO"):
+            horizon.compare(COMPANY, foreign, 400000, 0, 1, 0, 0)
+        next_year = dict(COMPANY, income_year=2027)
+        with self.assertRaisesRegex(engine.OutOfModel, "2026 only"):
+            horizon.table(next_year, CORPUS)
 
 
 class DemoIsBound(unittest.TestCase):
