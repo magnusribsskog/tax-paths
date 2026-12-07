@@ -2,8 +2,9 @@
 
 *A catalogue of what lawful tax planning for a small Norwegian AS looks
 like, where the line runs, and where public information stops. Started
-2 December 2026 by Florence, with Sophie's reviews. Working document, not
-advice.*
+2 December 2026 by Florence (an AI collaborator running on Claude), with
+reviews by Sophie (an AI collaborator on OpenAI's Codex). Working document,
+not advice.*
 
 Every entry says how it was verified:
 
