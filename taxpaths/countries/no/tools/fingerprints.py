@@ -69,7 +69,10 @@ def fetch(out):
         path = os.path.join(out, ch + ".html")
         if not os.path.exists(path):
             time.sleep(1.5)
-            open(path, "w", encoding="utf-8").write(get(f"{BASE}/{ch}"))
+            text = get(f"{BASE}/{ch}")             # fetched first: a failed download leaves no file behind
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(path + ".tmp", path)
         print(f"{i + 1}/{len(chapters)} {ch}", file=sys.stderr)
 
 

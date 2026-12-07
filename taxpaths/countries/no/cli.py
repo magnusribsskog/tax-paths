@@ -1,6 +1,7 @@
 """Command-line presentation of the Norwegian scenarios."""
 
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -30,8 +31,9 @@ def table(paths, n, front=()):
     print(f"   {'id':8}  {'class':12} {'salary':>10} {'dividend':>9} {'tax now':>10} {'score':>10}  choices")
     for m in paths[:n]:
         star = "*" if engine.strategy_id(m) in ids else " "
-        print(f" {star} {engine.strategy_id(m)}  {m['status']:12} {kr(m['salary'])[1:]} {kr(m['dividend'])[2:]:>9} "
-              f"{kr(m['tax_paid_this_year'])[1:]} {kr(m['score'])[1:]}  {short(m['choices'])}")
+        print(f" {star} {engine.strategy_id(m)}  {m['status']:12} {kr(m['salary']).strip():>10} "
+              f"{kr(m['dividend']).strip():>9} {kr(m['tax_paid_this_year']).strip():>10} "
+              f"{kr(m['score']).strip():>10}  {short(m['choices'])}")
 
 
 def twin(paths, m, a, b, same_pay=False):
@@ -190,7 +192,10 @@ def run(a):
         assumed = ", ".join(x["value"] for x in r.assumptions(r.used))
         print(f"\n   Paths pass the modelled constraints only; the dividend's company-law tests are not checked.")
         print(f"   Assumed values: {assumed}. Score: illustrative, nominal, undiscounted.")
-        print("   Full assumptions: python3 -B -m taxpaths record <id>")
+        files = "".join(f" {flag} {shlex.quote(str(given))}" for flag, given, default in
+                        (("--company", a.company, DEFAULT_COMPANY), ("--rules", a.rules, DEFAULT_RULES))
+                        if Path(given).resolve() != default)
+        print(f"   Full assumptions: python3 -B -m taxpaths{files} record <id>")
     elif a.cmd == "record":
         hit = [m for m in paths if engine.strategy_id(m) == a.id]
         if not hit:

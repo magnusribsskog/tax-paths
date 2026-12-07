@@ -106,6 +106,18 @@ class SophiesCases(unittest.TestCase):
         with self.assertRaises(engine.OutOfModel):
             engine.search(c, CORPUS)
 
+    def test_a_repeated_id_is_refused(self):
+        """Choices are named by id: two assets called "oven" would charge one's cost for both."""
+        c = json.loads(json.dumps(COMPANY)); c["assets"].append(dict(c["assets"][0]))
+        with self.assertRaises(engine.OutOfModel):
+            engine.search(c, CORPUS)
+
+    def test_nothing_to_buy_or_hire_is_salary_and_dividend_alone(self):
+        c = json.loads(json.dumps(COMPANY)); c["assets"], c["family_hires"] = [], []
+        r, paths, _ = engine.search(c, CORPUS)
+        self.assertTrue(paths)
+        self.assertTrue(all(m["choices"] == [] for m in paths))
+
     def test_unknown_option_is_refused(self):
         c = json.loads(json.dumps(COMPANY)); c["assets"][0]["options"].append("lease")
         with self.assertRaises(engine.OutOfModel):

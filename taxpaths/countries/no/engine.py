@@ -184,7 +184,9 @@ def combine(company, r):
     """Every combination of discrete choices, with its weakest evidence and the reasons."""
     groups = asset_choices(company, r) + hire_choices(company)
     for picked in itertools.product(*groups):
-        status = min((c.status for c in picked), key=RANK.get)
+        # A company with nothing to buy and no one to hire has one combination, the empty one:
+        # it is salary and dividend alone, and as sure as the corpus.
+        status = min((c.status for c in picked), key=RANK.get, default=SUPPORTED)
         yield list(picked), status
 
 
@@ -239,6 +241,11 @@ def check_inputs(company, corpus):
     if e["opening_unused_shielding"]:
         raise OutOfModel("opening_unused_shielding must be 0: the sketch does not carry shielding forward.")
     known = KNOWN_OPTIONS | {f"acquire_{year}", f"acquire_{year + 1}"}
+    ids = [x["id"] for x in company["assets"] + company["family_hires"]]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        raise OutOfModel(f"id(s) used more than once across assets and hires: {twice}; each choice is named by "
+                         "its id, so a repeated one would count one item's costs for another.")
     for a in company["assets"]:
         bad = set(a["options"]) - known
         if bad:
@@ -314,6 +321,7 @@ def frontier(paths):
 
 def record(company, corpus, r, m):
     """The reproducible decision record (roadmap section 5) for one strategy."""
+    year = corpus["income_year"]
     values_used = set()
     for rule in m["rules"]:
         values_used |= set(corpus["rules"][rule].get("uses", []))
@@ -337,8 +345,8 @@ def record(company, corpus, r, m):
         "not_checked": ["the dividend's solvency and prudence tests, aksjeloven §§ 3-4, 8-1 and 8-2",
                         "mandatory occupational pension (OTP)", "VAT", "wealth tax on the shares"],
         "score_assumes": ["an illustrative nominal sum: owner's and family's after-tax cash, plus this year's "
-                          "retained operating surplus valued as if paid out later at 2026 rates, plus every "
-                          "future deduction fully used at 2026 rates; undiscounted",
+                          f"retained operating surplus valued as if paid out later at {year} rates, plus every "
+                          f"future deduction fully used at {year} rates; undiscounted",
                           "'retained' is operating surplus after tax and dividend, not accounting equity",
                           "year-end cash assumes the profit turns into cash, with no other flows",
                           "no unused shielding from earlier years; this year's unused shielding, which carries "
@@ -350,7 +358,7 @@ def record(company, corpus, r, m):
                           "does not attest to cash on the decision or payment date",
                           "administrative cost is not modelled: a dividend resolution may cost more than a "
                           "small shielding gain",
-                          "an asset acquired in 2027 is planned, not an existing carryforward; operations and the "
+                          f"an asset acquired in {year + 1} is planned, not an existing carryforward; operations and the "
                           "asset's own economics are held fixed"],
         "classes_are_not_guarantees": "These classes describe the evidence available to the engine, not "
                                       "acceptance by the tax authority.",
