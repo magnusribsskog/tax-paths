@@ -61,6 +61,7 @@ class Choice:
     status: str
     reasons: list = field(default_factory=list)
     rules: list = field(default_factory=list)
+    optional: bool = False      # an asset that can also be left unbought, so its price is part of the choice
 
 
 def asset_choices(company, r):
@@ -80,7 +81,11 @@ def asset_choices(company, r):
                     status = min(status, INTERPRETIVE, key=RANK.get)
                     reasons.append(f"{a['label']}: deducting it at once rests on its remaining life being under "
                                    "three years. That is a judgement (Skatte-ABC D-3-2); keep the evidence for it.")
-            opts.append(Choice(f"{a['id']}={opt}", f"{a['label']}: {opt.replace('_', ' ')}", status, reasons, rules))
+            if need == CONDITIONAL:
+                reasons.append(f"{a['label']}: the score counts its whole price as spent. What it would be worth "
+                               "to the business is not in the model.")
+            opts.append(Choice(f"{a['id']}={opt}", f"{a['label']}: {opt.replace('_', ' ')}", status, reasons, rules,
+                               optional=need != SUPPORTED))
         if need != SUPPORTED:
             # Buying a needed asset is the business's call, not the engine's; an asset the
             # business has not shown it needs is simply left unbought.
@@ -153,11 +158,16 @@ def evaluate(company, r, picked, wage, dividend):
     # Deferral, not saving: retained profit still owes dividend tax when it leaves the
     # company, and carried depreciation is tax relief that has not happened yet.
     latent_rate = r["dividend_uplift"] * r["ordinary_income_rate"]
+    # Every path buys the assets the business needs, so their price cancels out and is left out.
+    # One it can do without is bought on some paths only, and there the price has to count.
+    costs = {a["id"]: a["cost"] for a in company["assets"]}
+    optional_cost = sum(costs[c.key.split("=")[0]] for c in picked if c.optional)
+    spent = optional_cost * (1 - latent_rate)
     # A change, so it may be negative: a dividend from last year's equity also removes
     # the dividend tax that equity was carrying.
     latent_tax = retained * latent_rate
     future_relief = (carried + loss_carried) * r["corporate_rate"] * (1 - latent_rate)
-    all_in = owner_cash + family_net + retained - latent_tax + future_relief
+    all_in = owner_cash + family_net + retained - latent_tax + future_relief - spent
 
     total_tax_now = corp_tax + sum(t.values()) + payroll - wage - family_wages + (family_wages - family_net if family_wages else 0)
     return {
@@ -170,7 +180,8 @@ def evaluate(company, r, picked, wage, dividend):
         "deductions_carried_forward": round(carried + loss_carried),
         "company_cash_end": round(company_cash),
         # The owner and the company alone, leaving out the family's pay (which is theirs).
-        "owner_and_company": round(owner_cash + retained - latent_tax + future_relief),
+        "owner_and_company": round(owner_cash + retained - latent_tax + future_relief - spent),
+        "optional_assets_bought": optional_cost,
         "pension_earning_salary": round(min(wage, 7.1 * r["basic_amount_G_average"])),
         "score": round(all_in),
         # Only the model's screens: last year's distributable equity and a cash buffer.
@@ -195,13 +206,19 @@ def candidate_wages(r, step, wage_max):
 
     Personal tax is piecewise linear in salary, so the best salary lies on a kink or at
     an end. The kinks come from the rules (bracket thresholds, the social-security floor,
-    where the minimum deduction reaches its cap), never from advice about where to stop.
+    where the minimum deduction reaches its cap, where ordinary income starts), never from advice about where to stop.
     """
     kinks = {start for start, _ in r["bracket_tax"]}
     kinks.add(r["social_security_floor"])
     kinks.add(r["social_security_floor"] * r["social_security_phasein"]
               / (r["social_security_phasein"] - r["social_security_rate"]))  # phase-in meets the flat rate
     kinks.add(r["minimum_deduction_max"] / r["minimum_deduction_rate"])
+    # Where ordinary income starts to be taxed, on salary alone. A dividend above the shielding
+    # moves this point down, and there the grid has to do.
+    free = r["personal_allowance"] / (1 - r["minimum_deduction_rate"])
+    if free * r["minimum_deduction_rate"] > r["minimum_deduction_max"]:
+        free = r["personal_allowance"] + r["minimum_deduction_max"]
+    kinks.add(free)
     wages = set(range(0, wage_max + 1, step)) | {round(k) for k in kinks if 0 < k <= wage_max}
     return sorted(wages)
 
@@ -240,6 +257,9 @@ def check_inputs(company, corpus):
                          "this company are the only income.")
     if e["opening_unused_shielding"]:
         raise OutOfModel("opening_unused_shielding must be 0: the sketch does not carry shielding forward.")
+    for k in ("distributable_equity", "share_basis"):
+        if e[k] < 0:
+            raise OutOfModel(f"{k} must be 0 or more, not {e[k]}: with nothing to distribute, state 0.")
     known = KNOWN_OPTIONS | {f"acquire_{year}", f"acquire_{year + 1}"}
     ids = [x["id"] for x in company["assets"] + company["family_hires"]]
     twice = sorted({i for i in ids if ids.count(i) > 1})
@@ -250,6 +270,8 @@ def check_inputs(company, corpus):
         bad = set(a["options"]) - known
         if bad:
             raise OutOfModel(f"asset {a['id']}: unknown option(s) {sorted(bad)}; known: {sorted(known)}")
+        if a["cost"] < 0:
+            raise OutOfModel(f"asset {a['id']}: the cost must be 0 or more, not {a['cost']}.")
         if a["group"] not in corpus["values"]["depreciation_rates"]["value"]:
             raise OutOfModel(f"asset {a['id']}: unknown depreciation group {a['group']!r}")
     for h in company["family_hires"]:
@@ -306,7 +328,7 @@ def search(company, corpus, step=10000, wage_max=1600000, tolerance=500):
                 st, why = min(status, owner_status, key=RANK.get), why + owner_why
             top.update(choices=[c.key for c in picked], branch=branch, status=st, certainty=RANK[st],
                        reasons=why,
-                       rules=sorted({"dividend", "retention"} | ({"salary"} if branch == "salary" else set())
+                       rules=sorted({"retention"} | ({"dividend"} if top["dividend"] else set()) | ({"salary"} if branch == "salary" else set())
                                     | {x for c in picked for x in c.rules}),
                        dividend_range=[min(near), max(near)])
             paths.append(top)
@@ -340,7 +362,8 @@ def record(company, corpus, r, m):
         "consequences": {k: m[k] for k in ("owner_cash", "owner_and_company", "family_net", "corporate_tax", "owner_tax",
                                            "employer_contribution", "tax_paid_this_year", "retained_this_year",
                                            "latent_dividend_tax", "deductions_carried_forward",
-                                           "company_cash_end", "pension_earning_salary", "score")},
+                                           "optional_assets_bought", "company_cash_end", "pension_earning_salary",
+                                           "score")},
         "passes_modeled_constraints": "dividend within last year's distributable equity, and a cash buffer kept",
         "not_checked": ["the dividend's solvency and prudence tests, aksjeloven §§ 3-4, 8-1 and 8-2",
                         "mandatory occupational pension (OTP)", "VAT", "wealth tax on the shares"],
