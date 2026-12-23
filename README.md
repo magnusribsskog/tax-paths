@@ -11,7 +11,7 @@ The essay's position, in one line: this does not fix inequality; it makes the sy
 
 ## Run it
 
-Python 3.10 or newer, standard library only.
+Python 3.10 or newer, standard library only. Clone or download the repository and run the commands from its folder.
 
 ```sh
 python3 -B -m taxpaths demo                 # a narrated run on the bundled fictional bakery (only)
@@ -21,6 +21,25 @@ python3 -B -m taxpaths rejected             # what was refused, and why
 python3 -B -m taxpaths holding              # over years, for the bundled bakery: holding company vs the bakery vs the owner investing
 python3 -B -m unittest discover -s tests -t .
 ```
+
+Two words you will meet: **saldo** is Norway's declining-balance depreciation, where a fixed share of what is left is deducted each year. **Shielding** is the part of a dividend the owner receives free of dividend tax, worked out from what the shares cost.
+
+## Your own company
+
+Copy the bakery and change it:
+
+```sh
+cp taxpaths/countries/no/examples/fjellbakst.json mine.json
+python3 -B -m taxpaths --company mine.json strategies        # --company goes before the command
+python3 -B -m taxpaths --company mine.json rejected
+```
+
+- **`facts`**: mark each one `established`, `projected`, `unknown` or `false`. An asset needs `asset_commercially_needed:<id>`; a family hire needs `family_member_performs_work:<id>` and `family_member_paid_market_rate:<id>`.
+- **`economy`**: kroner for the income year. `owner_other_income` and `opening_unused_shielding` must be 0; the sketch does not model anything else.
+- **`assets`**: `options` are what you want compared, from `acquire_2026`, `acquire_2027`, `saldo`, `expense` and `short_life_expense`.
+- **`group`** is the depreciation group in skatteloven § 14-41: `a` office machines, `b` acquired goodwill, `c` lorries, buses, vans and taxis, `d` cars, tractors, machinery and equipment, `e` ships and rigs, `f` aircraft, `g` electricity transmission and distribution plant, `h` buildings and hotels, `i` commercial buildings, `j` technical installations in buildings. The statute's own wording decides: `python3 -I taxpaths/countries/no/tools/lovdata.py 14-41` prints it.
+
+`demo` and `holding` tell the bakery's story and refuse other files. The result is a sketch to ask questions with, not advice to act on.
 
 ## Country modules
 
@@ -32,7 +51,7 @@ Each country module owns its tax formulas, input checks, rule corpus, examples, 
 
 ```sh
 python3 -I taxpaths/countries/no/tools/lovdata.py 10-11 13-2                 # print statute sections verbatim from lovdata.no
-python3 -I taxpaths/countries/no/tools/fingerprints.py --fetch DIR           # download every chapter of skatteloven into DIR
+python3 -I taxpaths/countries/no/tools/fingerprints.py --fetch DIR           # download every chapter of skatteloven into DIR; takes minutes, and resumes if stopped
 python3 -I taxpaths/countries/no/tools/fingerprints.py DIR                   # list unusual application boundaries in the amendment notes
 ```
 
