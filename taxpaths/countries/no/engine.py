@@ -160,6 +160,8 @@ def evaluate(company, r, picked, wage, dividend):
     latent_rate = r["dividend_uplift"] * r["ordinary_income_rate"]
     # Every path buys the assets the business needs, so their price cancels out and is left out.
     # One it can do without is bought on some paths only, and there the price has to count.
+    # The full price is deducted first, and what the company has left is then valued net of the dividend
+    # tax it still owes: (retained - optional_cost) * (1 - latent_rate).
     costs = {a["id"]: a["cost"] for a in company["assets"]}
     optional_cost = sum(costs[c.key.split("=")[0]] for c in picked if c.optional)
     spent = optional_cost * (1 - latent_rate)
