@@ -41,8 +41,14 @@ class OutOfModel(ValueError):
     """An input the sketch does not model. Refused rather than silently ignored."""
 
 
+FACT_STATES = ("established", "projected", "unknown", "false")
+
+
 def classify_fact(company, fact, label):
     state = company["facts"].get(fact, "unknown")
+    if state not in FACT_STATES:
+        # A JSON false is not the word "false", and a misspelt state is not an unknown one.
+        raise OutOfModel(f"the fact {fact} is {state!r}; write one of these words: {', '.join(FACT_STATES)}.")
     if state == "established":
         return SUPPORTED, []
     if state == "false":

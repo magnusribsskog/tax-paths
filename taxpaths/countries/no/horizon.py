@@ -16,6 +16,8 @@ from . import engine
 
 def compare(company, corpus, amount, g, years, setup_cost, annual_cost):
     engine.check_scope(company, corpus)
+    if years != int(years) or years < 1:
+        raise engine.OutOfModel(f"the horizon must be a whole number of years, 1 or more, not {years}.")
     r = engine.Rules(corpus)
     div_rate = r["dividend_uplift"] * r["ordinary_income_rate"]          # 37.84 % in 2026
     gain_rate = r["personal_gain_uplift"] * r["ordinary_income_rate"]    # 37.84 % in 2026
@@ -37,10 +39,14 @@ def compare(company, corpus, amount, g, years, setup_cost, annual_cost):
     # Holding: the dividend up is exempt, less 3 % taxed unless the group condition holds
     # (§ 2-38 (6) a, c). Costs are paid from the portfolio as they fall due: setup at the
     # start, running costs at each year end, with no tax benefit assumed (§ 6-24 may give one).
-    three_pct = 0.0 if in_group else 0.03 * amount * r["ordinary_income_rate"]
-    value = amount - three_pct - setup_cost
-    for _ in range(years):
-        value = value * (1 + g) - annual_cost
+    three_pct = 0.0 if in_group else 0.03 * amount * r["corporate_rate"]     # the holding is the one taxed
+    value, ran_out = amount - three_pct - setup_cost, None
+    for year in range(years + 1):
+        if year:
+            value = value * (1 + g) - annual_cost
+        if value < 0:                       # its costs have eaten it: nothing left to grow, or to tax
+            value, ran_out = 0.0, year
+            break
     holding = value * (1 - div_rate)
 
     # The yearly running cost at which the holding exactly matches the owner investing,
@@ -51,7 +57,10 @@ def compare(company, corpus, amount, g, years, setup_cost, annual_cost):
     return {"return": g, "years": years, "personal": round(personal), "inside": round(inside),
             "holding": round(holding), "holding_vs_personal": round(holding - personal),
             "holding_vs_inside": round(holding - inside), "break_even_annual_cost": round(break_even),
-            "group_condition": group}
+            "group_condition": group,
+            # The year the portfolio could no longer pay the holding's costs. What was still owed
+            # that year, and any cost after it, is the owner's to find and is not in "holding".
+            "holding_ran_out_in_year": ran_out}
 
 
 def table(company, corpus):

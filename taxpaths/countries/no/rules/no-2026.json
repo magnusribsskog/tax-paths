@@ -180,7 +180,15 @@
       "summary": "Salary to a family member is deductible only as payment for work they actually perform, at a market rate.",
       "uses": [
         "employer_contribution_rate",
-        "personal_allowance"
+        "bracket_tax",
+        "social_security_rate",
+        "social_security_floor",
+        "social_security_phasein",
+        "minimum_deduction_rate",
+        "minimum_deduction_max",
+        "personal_allowance",
+        "ordinary_income_rate",
+        "corporate_rate"
       ],
       "requires_facts": [
         "family_member_performs_work"
