@@ -1,5 +1,6 @@
 """Command-line presentation of the Norwegian scenarios."""
 
+import argparse
 import json
 import shlex
 import sys
@@ -158,6 +159,13 @@ def holding(company, corpus):
         print(f"   - {x}")
 
 
+def how_many(text):
+    n = int(text)
+    if n < 0:
+        raise argparse.ArgumentTypeError("must be 0 or more")
+    return n
+
+
 def configure_parser(p):
     p.description = __doc__
     p.add_argument("--company", default=DEFAULT_COMPANY)
@@ -165,7 +173,7 @@ def configure_parser(p):
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="a narrated run on the fictional bakery")
     s = sub.add_parser("strategies", help="the frontier, as a table")
-    s.add_argument("-n", type=int, default=15)
+    s.add_argument("-n", type=how_many, default=15, help="how many paths to show (default: %(default)s)")
     rec = sub.add_parser("record", help="the decision record for one strategy, as JSON")
     rec.add_argument("id")
     sub.add_parser("rejected", help="combinations refused, and why")
@@ -189,6 +197,8 @@ def run(a):
     r, paths, rejected = engine.search(company, corpus)
     if a.cmd == "strategies":
         table(paths, a.n, engine.frontier(paths))
+        if len(paths) > a.n:
+            print(f"\n   Showing {a.n} of {len(paths)} paths; -n {len(paths)} shows them all.")
         assumed = ", ".join(x["value"] for x in r.assumptions(r.used))
         print(f"\n   Paths pass the modelled constraints only; the dividend's company-law tests are not checked.")
         print(f"   Assumed values: {assumed}. Score: illustrative, nominal, undiscounted.")
