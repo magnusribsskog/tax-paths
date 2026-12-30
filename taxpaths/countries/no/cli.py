@@ -29,11 +29,11 @@ def drange(m):
 
 def table(paths, n, front=()):
     ids = {engine.strategy_id(m) for m in front}
-    print(f"   {'id':8}  {'class':12} {'salary':>10} {'dividend':>9} {'tax now':>10} {'score':>10}  choices")
+    print(f"   {'id':8}  {'class':12} {'salary':>10} {'dividend':>9} {'year tax':>10} {'score':>10}  choices")
     for m in paths[:n]:
         star = "*" if engine.strategy_id(m) in ids else " "
         print(f" {star} {engine.strategy_id(m)}  {m['status']:12} {kr(m['salary']).strip():>10} "
-              f"{kr(m['dividend']).strip():>9} {kr(m['tax_paid_this_year']).strip():>10} "
+              f"{kr(m['dividend']).strip():>9} {kr(m['tax_for_the_year']).strip():>10} "
               f"{kr(m['score']).strip():>10}  {short(m['choices'])}")
 
 
@@ -57,7 +57,8 @@ def compare(title, x, y, rows, verdict):
         print(f"     {line}")
 
 
-CASH = [("tax paid this year", "tax_paid_this_year"), ("company cash at year end", "company_cash_end"),
+CASH = [("tax for the year", "tax_for_the_year"), ("company cash at year end", "company_cash_end"),
+        ("  once its tax is paid", "company_cash_after_tax"),
         ("owner's cash", "owner_cash"), ("owner and company (scored)", "owner_and_company")]
 
 
@@ -72,7 +73,8 @@ def demo(company, corpus):
 
     print(f"1. {len(paths)} paths: for each combination of the company's choices that passes the modelled")
     print("   checks, the best sampled salary-and-dividend, once with a salary and once without.")
-    print("   * marks the paths nothing beats on both score and evidence.\n")
+    print("   * marks the paths nothing beats on both score and evidence.")
+    print("   The best eight; `strategies` shows them all.\n")
     table(paths, 8, front)
 
     s = next(m for m in paths if m["status"] == engine.SUPPORTED)
@@ -92,7 +94,8 @@ def demo(company, corpus):
     jan = base and twin(paths, base, f"oven={y0}", f"oven={y1}", same_pay=True)
     if base and jan:
         compare("Oven delivered in December rather than January:", base, jan, CASH, [
-            "This year's tax falls, but the cash outlay exceeds the current tax relief.",
+            "The tax for the year falls, but the oven costs far more cash than that. The company pays its tax in",
+            "February and April of the year after, so at year end the whole price of the oven is gone.",
             "The scores tie only if every later deduction is used at this year's rates: that is the",
             "model's assumption. The annual difference is the solid part."])
     hire = base and twin(paths, base, "daughter=no", "daughter=yes", same_pay=True)
@@ -172,7 +175,7 @@ def configure_parser(p):
     p.add_argument("--rules", default=DEFAULT_RULES)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="a narrated run on the fictional bakery")
-    s = sub.add_parser("strategies", help="the frontier, as a table")
+    s = sub.add_parser("strategies", help="the paths that pass the checks, best first; * marks the frontier")
     s.add_argument("-n", type=how_many, default=15, help="how many paths to show (default: %(default)s)")
     rec = sub.add_parser("record", help="the decision record for one strategy, as JSON")
     rec.add_argument("id")
@@ -180,8 +183,20 @@ def configure_parser(p):
     sub.add_parser("holding", help="over years: holding company, the bakery investing, or the owner investing")
 
 
+def load(path):
+    try:
+        data = engine.load_json(path)
+    except OSError as err:
+        sys.exit(f"{path}: {err.strerror or err}")
+    except ValueError as err:
+        sys.exit(f"{path}: not valid JSON ({err})")
+    if not isinstance(data, dict):
+        sys.exit(f"{path}: must be a JSON object, in braces.")
+    return data
+
+
 def run(a):
-    company, corpus = engine.load_json(a.company), engine.load_json(a.rules)
+    company, corpus = load(a.company), load(a.rules)
     if a.cmd == "demo":
         # The narration is written for the bundled bakery. Run on any other file it would tell
         # that bakery's story about someone else's numbers, so it refuses other inputs.
@@ -195,6 +210,8 @@ def run(a):
             sys.exit("holding narrates the bundled fictional bakery and rules only.")
         return holding(company, corpus)
     r, paths, rejected = engine.search(company, corpus)
+    if not paths and a.cmd != "rejected":
+        sys.exit("No path: " + engine.why_no_path(company, corpus))
     if a.cmd == "strategies":
         table(paths, a.n, engine.frontier(paths))
         if len(paths) > a.n:

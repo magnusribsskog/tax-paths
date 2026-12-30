@@ -86,8 +86,8 @@
     },
     "direct_expense_limit": {
       "value": 30000,
-      "status": "assumed",
-      "source": "Skatteetaten, Skatte-ABC D-3: 30 000 kr from income year 2024 (sktl. § 14-40). Not re-confirmed for 2026."
+      "status": "published",
+      "source": "lovdata.no, skatteloven § 14-40 (1) a and (2), read 31 December 2026: 30 000 kr, VAT included where it cannot be deducted; in force from income year 2024."
     },
     "depreciation_rates": {
       "value": {
