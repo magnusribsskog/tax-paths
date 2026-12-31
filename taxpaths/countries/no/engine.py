@@ -8,6 +8,7 @@ is paid for: walking the combinations and saying what follows, and how sure.
 import itertools
 import math
 from dataclasses import dataclass, field
+from decimal import Decimal
 
 from ...core import (
     CONDITIONAL, INTERPRETIVE, RANK, REJECTED, SUPPORTED, OutOfModel, Rules,
@@ -157,6 +158,8 @@ def evaluate(company, r, picked, wage, dividend):
     # the money is still in the account, and already spoken for: so both figures are given.
     cash_after_tax = e["opening_cash"] + after_tax_profit - asset_cash - dividend
     company_cash = cash_after_tax + corp_tax
+    # Compared to the øre: a computer's decimals can put an exact match a hair on the wrong side.
+    over_buffer = round(cash_after_tax - e["cash_buffer"], 2)
     retained = after_tax_profit - dividend    # this year's addition to equity
 
     # Deferral, not saving: retained profit still owes dividend tax when it leaves the
@@ -195,7 +198,8 @@ def evaluate(company, r, picked, wage, dividend):
         # Only the model's screens: last year's distributable equity, and a cash buffer that must still
         # be there when this year's company tax has been paid.
         # Not the solvency and prudence tests of aksjeloven §§ 3-4, 8-1 and 8-2.
-        "passes_modeled_constraints": dividend <= e["distributable_equity"] and cash_after_tax >= e["cash_buffer"],
+        "passes_modeled_constraints": dividend <= e["distributable_equity"] and over_buffer >= 0,
+        "cash_over_buffer": over_buffer,
         "meets_owner_need": owner_cash >= e["owner_cash_need"],
     }
 
@@ -231,7 +235,7 @@ def candidate_wages(r, step, wage_max):
     kinks.add(free)
     wages = set(range(0, min(wage_max, FINE_GRID_TO) + 1, step)) | {round(k) for k in kinks if 0 < k <= wage_max}
     if wage_max > FINE_GRID_TO:         # above the last bracket nothing bends any more: at most forty points
-        wages |= set(range(FINE_GRID_TO, wage_max, max(step, math.ceil((wage_max - FINE_GRID_TO) / 40)))) | {wage_max}
+        wages |= set(range(FINE_GRID_TO, wage_max, max(step, math.ceil((wage_max - FINE_GRID_TO) / 40)))) | {wage_max - 1, wage_max}
     return sorted(wages)
 
 
@@ -239,10 +243,14 @@ FINE_GRID_TO = 1_600_000
 
 
 def most_salary(company, r):
-    """More than this the company cannot pay and keep its buffer, even with nothing else to pay."""
+    """No salary above this leaves the company its buffer, even with nothing else to pay.
+
+    One krone on the high side on purpose, since the division can land just under a whole number:
+    evaluate decides whether the last krone fits.
+    """
     e = company["economy"]
-    return max(0, int((e["opening_cash"] + e["profit_before_owner_costs"] - e["cash_buffer"])
-                      / (1 + r["employer_contribution_rate"])))
+    return max(0, math.floor((e["opening_cash"] + e["profit_before_owner_costs"] - e["cash_buffer"])
+                             / (1 + r["employer_contribution_rate"])) + 1)
 
 
 def salary_for_the_need(company, r):
@@ -313,7 +321,8 @@ def check_shape(company):
     text(company, "name", "the company file")
     if not isinstance(company.get("facts"), dict):
         raise OutOfModel("the company file needs facts, a JSON object (it may be empty: every fact is then unknown).")
-    odd = sorted(f for f in company["facts"] if f not in FACTS and f.split(":")[0] not in FACTS_ABOUT)
+    odd = sorted(f for f in company["facts"] if f not in FACTS
+                 and not (f.partition(":")[0] in FACTS_ABOUT and f.partition(":")[2].strip()))
     if odd:
         raise OutOfModel(f"facts: unknown {odd}. Known: {sorted(FACTS)}, and {sorted(FACTS_ABOUT)} followed by a "
                          "colon and an id.")
@@ -396,7 +405,8 @@ def check_inputs(company, corpus):
         if h.get("other_earnings", None) != 0:
             raise OutOfModel(f"hire {h['id']}: other_earnings must be stated as 0; each hire is taxed as "
                              "having no other income.")
-        if h.get("hours", 0) * h.get("hourly_rate", 0) != h["salary"]:
+        # As written, not as a computer stores them: 7.2 × 275.40 is 1982.88 and not 1982.8799999999999.
+        if Decimal(str(h["hours"])) * Decimal(str(h["hourly_rate"])) != Decimal(str(h["salary"])):
             raise OutOfModel(f"hire {h['id']}: salary must equal hours × hourly_rate, so the work is stated.")
 
 
@@ -469,6 +479,11 @@ def kr(x):
     return f"{x:,.0f}".replace(",", " ")
 
 
+def kr_ore(x):
+    """With the øre when there are any."""
+    return kr(x) if round(x, 2) == round(x) else f"{x:,.2f}".replace(",", " ")
+
+
 def why_no_path(company, corpus):
     """What stood in the way, when the search found nothing."""
     r, e = Rules(corpus), company["economy"]
@@ -477,10 +492,10 @@ def why_no_path(company, corpus):
         dead = [c for group in asset_choices(company, r) if all(c.status == REJECTED for c in group) for c in group]
         return " ".join(["None of the options given for an asset can be used."]
                         + list(dict.fromkeys(x for c in dead for x in c.reasons)))
-    most = max(evaluate(company, r, picked, 0, 0)["company_cash_after_tax"] for picked in open_)
-    if most < e["cash_buffer"]:
-        return (f"The company cannot keep its cash_buffer of {kr(e['cash_buffer'])} kr: with no salary and no dividend at "
-                f"all it is left with {kr(most)} kr when this year's company tax is paid.")
+    most = max(evaluate(company, r, picked, 0, 0)["cash_over_buffer"] for picked in open_)
+    if most < 0:        # the same figure the search itself goes by
+        return (f"The company cannot keep its cash_buffer of {kr_ore(e['cash_buffer'])} kr: with no salary and no dividend at "
+                f"all it is left with {kr_ore(e['cash_buffer'] + most)} kr when this year's company tax is paid.")
     return (f"The owner needs {kr(e['owner_cash_need'])} kr after tax, and no sampled salary and dividend gives that while "
             f"the company keeps its cash_buffer of {kr(e['cash_buffer'])} kr and pays no more dividend than its "
             f"distributable_equity of {kr(e['distributable_equity'])} kr.")

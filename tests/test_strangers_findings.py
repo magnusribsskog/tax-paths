@@ -204,5 +204,57 @@ class BadInputIsASentence(unittest.TestCase):
         self.assertIn("nowhere.json", out.stderr)
 
 
+class ToTheOre(unittest.TestCase):
+    """Sophie's three, 31 December 2026: a path, a reason and a wage lost to how a computer stores decimals."""
+
+    def test_a_path_that_only_just_works_is_found(self):
+        c = company(profit_before_owner_costs=0, opening_cash=16384.76, cash_buffer=0, owner_cash_need=14360,
+                    distributable_equity=0)
+        _, paths, _ = engine.search(c, CORPUS)
+        self.assertEqual([m["salary"] for m in paths], [14360])
+        self.assertEqual(paths[0]["company_cash_after_tax"], 0)
+
+    def test_one_krone_less_in_the_bank_and_there_is_none(self):
+        c = company(profit_before_owner_costs=0, opening_cash=16383.76, cash_buffer=0, owner_cash_need=14360,
+                    distributable_equity=0)
+        self.assertEqual(engine.search(c, CORPUS)[1], [])
+
+    def test_the_highest_salary_a_large_company_can_pay_is_still_tried(self):
+        r = engine.Rules(CORPUS)
+        c = company(profit_before_owner_costs=5000000, opening_cash=0, cash_buffer=0)
+        # whether the last whole krone fits or not, both sides of the limit are in the sample
+        top = engine.most_salary(c, r)
+        exact = 5000000 / 1.141
+        wages = engine.candidate_wages(r, 10000, top)
+        self.assertIn(int(exact), wages)
+        self.assertGreaterEqual(top, exact)
+
+    def test_a_buffer_missed_by_ore_is_what_gets_the_blame(self):
+        c = company(profit_before_owner_costs=10001, opening_cash=0, cash_buffer=7801, owner_cash_need=0,
+                    distributable_equity=0)
+        self.assertEqual(engine.search(c, CORPUS)[1], [])
+        why = engine.why_no_path(c, CORPUS)
+        self.assertIn("cannot keep its cash_buffer", why)
+        self.assertIn("7 800.78", why)
+        self.assertNotIn("owner needs", why)
+
+    def test_a_wage_with_ore_in_it_is_accepted_and_a_wrong_one_is_not(self):
+        c = company()
+        c["family_hires"] = [dict(COMPANY["family_hires"][0], age=25, other_earnings=0, hours=7.2, hourly_rate=275.40,
+                                  salary=1982.88)]
+        engine.check_inputs(c, CORPUS)
+        c["family_hires"][0]["salary"] = 1982.89
+        with self.assertRaisesRegex(engine.OutOfModel, "hourly_rate"):
+            engine.check_inputs(c, CORPUS)
+
+    def test_a_fact_about_a_thing_names_the_thing(self):
+        for fact in ("asset_commercially_needed", "asset_commercially_needed:", "asset_commercially_needed: ",
+                     "family_member_performs_work", "owner_works_in_company:me"):
+            c = company()
+            c["facts"][fact] = "established"
+            with self.subTest(fact), self.assertRaisesRegex(engine.OutOfModel, "facts: unknown"):
+                engine.check_inputs(c, CORPUS)
+
+
 if __name__ == "__main__":
     unittest.main()
