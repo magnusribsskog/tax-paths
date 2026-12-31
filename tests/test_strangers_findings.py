@@ -199,6 +199,7 @@ class BadInputIsASentence(unittest.TestCase):
                 self.assertIn("mine.json", out.stderr)
         out = subprocess.run([sys.executable, "-B", "-m", "taxpaths", "--company", "nowhere.json", "strategies"],
                              cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(out.returncode, 0)
         self.assertNotIn("Traceback", out.stderr)
         self.assertIn("nowhere.json", out.stderr)
 
