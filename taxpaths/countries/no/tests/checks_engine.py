@@ -59,7 +59,7 @@ class Search(unittest.TestCase):
         for m in self.paths:
             if "oven=acquire_2026" in m["choices"]:
                 other = by[(m["branch"], tuple(sorted(c.replace("acquire_2026", "acquire_2027") for c in m["choices"])))]
-                self.assertLess(m["tax_paid_this_year"], other["tax_paid_this_year"])
+                self.assertLess(m["tax_for_the_year"], other["tax_for_the_year"])
                 self.assertEqual(m["score"], other["score"])
 
     def test_an_unbought_asset_changes_nothing(self):

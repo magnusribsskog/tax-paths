@@ -24,7 +24,9 @@
     "share_basis": 30000,
     "owner_other_income": 0,
     "owner_cash_need": 520000,
-    "opening_unused_shielding": 0
+    "opening_unused_shielding": 0,
+    "owner_age": 48,
+    "employer_contribution_zone": "I"
   },
   "assets": [
     {
@@ -52,7 +54,7 @@
       "id": "laptop",
       "label": "laptop for the till",
       "cost": 24000,
-      "group": "d",
+      "group": "a",
       "options": [
         "expense"
       ]

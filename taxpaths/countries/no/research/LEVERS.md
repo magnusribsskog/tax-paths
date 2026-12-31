@@ -127,8 +127,11 @@ What the method cannot see is in **Walls**, at the end.
   Research Council, and paid out even when it exceeds the tax (6).
 - **Scale:** any company with an approved project. Paid in cash to a
   loss-making start-up.
-- **Line:** the government is tightening it against misuse (consultation,
-  deadline 1 Aug 2026, **secondary**).
+- **Change (text):** the act of 21 December 2026 no. 95 tightens it from income
+  year 2027. No credit for costs before the project is approved; the cap is
+  reduced in proportion in the years a project starts and ends; and a group
+  shares one cap. The rate and the 25 million kroner stand. Projects approved
+  before 1 January 2027 are partly exempt.
 
 ### L8. Company car: the formula favours petrol today
 - **Source (text):** Finansdepartementet, høringsnotat 13.5.2026, sak
@@ -139,8 +142,11 @@ What the method cannot see is in **Walls**, at the end.
   2024; about 400 were reset to the formula. Of the complaints decided, none
   succeeded; many are still pending. The formula binds whatever the actual
   cost.
-- **Change:** proposed for 2027, 20 % of list price plus a fixed cost by
-  engine type, estimated at −300 million kroner in revenue.
+- **Change (text):** the act of 21 December 2026 no. 95 changes § 5-13 (1) from
+  income year 2027: 20 % of the list price, plus an amount for running costs
+  set in regulations. The regulations are not read here. The proposal had the
+  amount vary by engine type, and estimated −300 million kroner in revenue.
+  The figures above are the old rule's.
 - **Scale:** any AS with a car.
 - **Model:** not modelled. A clean candidate: the formula is public.
 
