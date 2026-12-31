@@ -1,6 +1,7 @@
 """What a stranger met who followed the README and tried a company of their own, 30 December 2026."""
 import copy
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -237,6 +238,38 @@ class ToTheOre(unittest.TestCase):
         self.assertIn("cannot keep its cash_buffer", why)
         self.assertIn("7 800.78", why)
         self.assertNotIn("owner needs", why)
+
+    def test_half_an_ore_short_is_short_whatever_the_buffer(self):
+        # payroll for a salary of 10 005 is exactly 11 415.705
+        for opening, fits in ((11415.70, False), (11415.71, True)):
+            for buffer in (0, 100000, 1234567.89):
+                c = company(profit_before_owner_costs=0, opening_cash=round(opening + buffer, 2), cash_buffer=buffer,
+                            owner_cash_need=10005, distributable_equity=0)
+                with self.subTest(opening=opening, buffer=buffer):
+                    self.assertEqual([m["salary"] for m in engine.search(c, CORPUS)[1]], [10005] if fits else [])
+
+    def test_the_owners_need_met_to_the_ore_is_met(self):
+        # tax on 226 160 is 1.02 + 17 188.16 + 3 502.40, which leaves exactly 205 468.42
+        c = company(profit_before_owner_costs=0, opening_cash=258048.56, cash_buffer=0, owner_cash_need=205468.42,
+                    distributable_equity=0)
+        self.assertEqual([m["salary"] for m in engine.search(c, CORPUS)[1]], [226160])
+        c["economy"]["owner_cash_need"] = 205468.43
+        self.assertEqual(engine.search(c, CORPUS)[1], [])
+        self.assertIn("205 468.43", engine.why_no_path(c, CORPUS))
+
+    def test_a_salary_that_fits_exactly_always_fits(self):
+        # On whole hundreds every tax is a whole number of øre, so need and cash can be stated exactly.
+        r, dice = engine.Rules(CORPUS), random.Random(20261231)
+        for _ in range(500):
+            wage, buffer = 100 * dice.randint(1, 30000), dice.randint(0, 10 ** 9) / 100
+            need = round(wage - sum(engine.owner_tax(r, wage, 0, 0).values()), 2)
+            c = company(profit_before_owner_costs=0, opening_cash=round(wage * 1.141 + buffer, 2), cash_buffer=buffer,
+                        owner_cash_need=need, distributable_equity=0)
+            m = engine.evaluate(c, r, [], wage, 0)
+            with self.subTest(wage=wage, buffer=buffer):
+                self.assertTrue(m["passes_modeled_constraints"] and m["meets_owner_need"])
+                self.assertEqual(engine.salary_for_the_need(c, r), wage)
+                self.assertGreaterEqual(engine.most_salary(c, r), wage)
 
     def test_a_wage_with_ore_in_it_is_accepted_and_a_wrong_one_is_not(self):
         c = company()

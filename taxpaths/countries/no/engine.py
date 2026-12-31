@@ -8,7 +8,7 @@ is paid for: walking the combinations and saying what follows, and how sure.
 import itertools
 import math
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from ...core import (
     CONDITIONAL, INTERPRETIVE, RANK, REJECTED, SUPPORTED, OutOfModel, Rules,
@@ -136,6 +136,19 @@ def asset_effects(company, r, picked):
 
 # --- evaluation -----------------------------------------------------------------
 
+def margin(have, want):
+    """What is left of `have` beyond `want`, to the øre: below 0 is too little.
+
+    Every question of whether there is enough money goes through here. A computer's decimals can put an exact
+    match a hair on the wrong side, so that hair is taken off first. Short by less than half an øre is enough,
+    and short by half an øre is short, whatever the size of the sums.
+    """
+    left = round(have - want, 6)
+    if abs(left) >= 1e15:                   # beyond any money, and beyond what has an øre in it
+        return left
+    return float(Decimal(str(left)).quantize(Decimal("0.01"), ROUND_HALF_UP)) + 0.0     # and never -0.0
+
+
 def evaluate(company, r, picked, wage, dividend):
     e = company["economy"]
     hires = {h["id"]: h for h in company["family_hires"]}
@@ -158,8 +171,7 @@ def evaluate(company, r, picked, wage, dividend):
     # the money is still in the account, and already spoken for: so both figures are given.
     cash_after_tax = e["opening_cash"] + after_tax_profit - asset_cash - dividend
     company_cash = cash_after_tax + corp_tax
-    # Compared to the øre: a computer's decimals can put an exact match a hair on the wrong side.
-    over_buffer = round(cash_after_tax - e["cash_buffer"], 2)
+    over_buffer = margin(cash_after_tax, e["cash_buffer"])
     retained = after_tax_profit - dividend    # this year's addition to equity
 
     # Deferral, not saving: retained profit still owes dividend tax when it leaves the
@@ -200,7 +212,7 @@ def evaluate(company, r, picked, wage, dividend):
         # Not the solvency and prudence tests of aksjeloven §§ 3-4, 8-1 and 8-2.
         "passes_modeled_constraints": dividend <= e["distributable_equity"] and over_buffer >= 0,
         "cash_over_buffer": over_buffer,
-        "meets_owner_need": owner_cash >= e["owner_cash_need"],
+        "meets_owner_need": margin(owner_cash, e["owner_cash_need"]) >= 0,
     }
 
 
@@ -256,12 +268,16 @@ def most_salary(company, r):
 def salary_for_the_need(company, r):
     """The lowest salary that alone leaves the owner the cash they need, to the krone."""
     need = company["economy"]["owner_cash_need"]
+
+    def too_low(wage):
+        return margin(wage - sum(owner_tax(r, wage, 0, 0).values()), need) < 0
+
     low, high = 0, 1
-    while high - sum(owner_tax(r, high, 0, 0).values()) < need:
+    while too_low(high):
         low, high = high, high * 2
     while high - low > 1:
         mid = (low + high) // 2
-        if mid - sum(owner_tax(r, mid, 0, 0).values()) < need:
+        if too_low(mid):
             low = mid
         else:
             high = mid
@@ -496,8 +512,8 @@ def why_no_path(company, corpus):
     if most < 0:        # the same figure the search itself goes by
         return (f"The company cannot keep its cash_buffer of {kr_ore(e['cash_buffer'])} kr: with no salary and no dividend at "
                 f"all it is left with {kr_ore(e['cash_buffer'] + most)} kr when this year's company tax is paid.")
-    return (f"The owner needs {kr(e['owner_cash_need'])} kr after tax, and no sampled salary and dividend gives that while "
-            f"the company keeps its cash_buffer of {kr(e['cash_buffer'])} kr and pays no more dividend than its "
+    return (f"The owner needs {kr_ore(e['owner_cash_need'])} kr after tax, and no sampled salary and dividend gives that while "
+            f"the company keeps its cash_buffer of {kr_ore(e['cash_buffer'])} kr and pays no more dividend than its "
             f"distributable_equity of {kr(e['distributable_equity'])} kr.")
 
 
