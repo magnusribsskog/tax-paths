@@ -141,7 +141,8 @@ def margin(have, want):
 
     Every question of whether there is enough money goes through here. A computer's decimals can put an exact
     match a hair on the wrong side, so that hair is taken off first. Short by less than half an øre is enough,
-    and short by half an øre is short, whatever the size of the sums.
+    and short by half an øre is short. That holds for sums up to a billion kroner; far above it the stored
+    decimals are too coarse to tell half an øre from a little less, and exact decimals would be needed throughout.
     """
     left = round(have - want, 6)
     if abs(left) >= 1e15:                   # beyond any money, and beyond what has an øre in it
